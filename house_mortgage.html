@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#175d50">
+<title>好好成家｜房貸試算</title>
+<style>
+:root{--ink:#203d35;--green:#175d50;--lime:#d9edb0;--muted:#76847a;--line:#e4e8e0;--bg:#f7f8f2;--orange:#dc9468}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans TC",sans-serif}button,input,select{font:inherit}button,select{cursor:pointer}button:focus-visible,a:focus-visible,select:focus-visible{outline:3px solid #cb9a45;outline-offset:4px}button{transition:background .15s,transform .15s}button:hover{filter:brightness(.96)}button:active{transform:translateY(1px)}.wrap{max-width:1180px;margin:auto;padding:0 32px}header{height:86px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}.brand{display:flex;align-items:center;gap:10px;font-weight:750;font-size:19px;letter-spacing:1px}.logo{width:36px;height:36px;background:var(--green);border-radius:11px;display:grid;place-items:center;color:#edf4df}.topnote{font-size:12px;letter-spacing:1.5px;color:var(--muted)}.hero{display:flex;justify-content:space-between;align-items:end;padding:42px 0 29px}.eyebrow{color:var(--green);font-size:11px;letter-spacing:2px;font-weight:700}.hero h1{margin:8px 0 8px;font-size:36px;letter-spacing:1px;line-height:1.4}.hero p{margin:0;color:var(--muted);font-size:14px}.hero-tag{border:1px solid #d5dfcb;color:#657852;border-radius:30px;padding:6px 13px;font-size:12px;white-space:nowrap}.layout{display:grid;grid-template-columns:340px minmax(0,1fr);gap:24px;align-items:start}.card{background:#fff;border:1px solid var(--line);border-radius:20px}.settings{padding:27px}.section-title{font-size:17px;font-weight:700;margin:0}.sub{color:var(--muted);font-size:12px;margin:4px 0 0}.form-fields{display:grid;gap:24px;margin-top:26px}.label-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}label,.field-label{font-size:13px;font-weight:650}.label-row small{font-size:11px;color:var(--muted)}.input-box{display:flex;align-items:center;border:1px solid #dce2d9;border-radius:10px;background:#fafbf8;padding:0 13px;gap:8px}.input-box:focus-within{border-color:var(--green);box-shadow:0 0 0 3px #175d5010}.input-box input{width:100%;min-width:0;padding:11px 0;border:0;outline:0;background:transparent;font-size:23px;font-weight:650;color:var(--ink);font-variant-numeric:tabular-nums}.unit{white-space:nowrap;color:var(--muted);font-size:13px}.presets{display:flex;gap:7px;margin-top:9px}.preset{flex:1;background:white;border:1px solid var(--line);border-radius:7px;color:#687b70;padding:4px;font-size:11px}.preset[aria-pressed=true]{background:#edf3e7;border-color:#b9ccb0;color:var(--green)}.methods{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:9px}.method{padding:11px 3px;border:1px solid var(--line);background:#fff;border-radius:9px;color:#6a786e;font-size:12px}.method[aria-pressed=true]{border-color:var(--green);background:#edf4ee;color:var(--green);font-weight:700}.method-note{margin:7px 0 0;color:var(--muted);font-size:11px;min-height:36px}.primary{width:100%;border:0;background:var(--green);color:#fff;border-radius:11px;padding:13px 12px;font-weight:650;letter-spacing:1px}.reset{display:block;margin:10px auto 0;border:0;background:transparent;color:var(--muted);font-size:12px;padding:4px 12px}.error{color:#b33a29;font-size:12px;margin:12px 0 0}.aside-note{font-size:11px;color:var(--muted);padding:17px 8px;display:flex;gap:8px;align-items:start}.results{display:grid;gap:20px}.monthly{padding:27px 30px;color:#fff;background:var(--green);border-radius:20px;position:relative;overflow:hidden}.monthly:after{content:"";position:absolute;width:220px;height:220px;border:1px solid #ffffff15;border-radius:50%;right:-85px;top:-85px;pointer-events:none}.monthly-top{display:flex;align-items:center;justify-content:space-between;gap:12px}.monthly-label{font-size:13px;color:#e0ecdf}.pill{font-size:10px;border:1px solid #ffffff35;border-radius:20px;padding:3px 10px;color:#dfebdf}.amount{margin:10px 0 3px;display:flex;align-items:baseline;gap:12px;line-height:1.35}.amount small{font-size:14px;font-weight:400;color:#c4d8cc}.amount strong{font-size:49px;letter-spacing:-1px;font-weight:650;font-variant-numeric:tabular-nums}.monthly-foot{display:flex;justify-content:space-between;gap:12px;align-items:center;margin-top:20px;padding-top:16px;border-top:1px solid #ffffff25;font-size:11px;color:#d3e4d4}.monthly-foot b{color:var(--lime);font-weight:550}.stats{display:grid;grid-template-columns:1fr 1fr;gap:16px}.stat{padding:20px 24px}.stat-label{font-size:12px;color:var(--muted);display:flex;align-items:center;gap:8px}.dot{height:7px;width:7px;display:inline-block;border-radius:50%;background:var(--orange)}.stat strong{display:block;font-size:28px;font-weight:650;letter-spacing:-.5px;margin-top:5px;font-variant-numeric:tabular-nums}.stat strong small{font-size:12px;color:var(--muted);font-weight:400;letter-spacing:0;margin-left:7px}.stat-caption{font-size:11px;color:var(--muted);margin-top:4px}.chart-card{padding:24px 26px}.card-top{display:flex;justify-content:space-between;align-items:center;gap:10px}.chart-meta{display:flex;gap:16px;color:var(--muted);font-size:10px}.legend{display:flex;align-items:center;gap:5px}.legend-line{width:14px;height:3px;border-radius:4px;background:var(--green)}.chart{width:100%;height:auto;display:block;margin-top:16px;overflow:visible}.chart text{font-family:inherit;font-size:10px;fill:var(--muted)}.cost{padding-top:16px;border-top:1px solid var(--line);display:grid;grid-template-columns:1fr auto;gap:9px;font-size:11px;color:var(--muted)}.cost-bar{grid-column:1/-1;display:flex;height:7px;background:#edf2e9;border-radius:10px;overflow:hidden}.cost-bar span:first-child{background:var(--green)}.cost-bar span:last-child{background:var(--orange)}.schedule{margin-top:28px;overflow:hidden}.schedule-head{padding:23px 27px;display:flex;justify-content:space-between;align-items:center;gap:15px}.actions{display:flex;align-items:center;gap:8px}.outline,select{background:#fff;border:1px solid #dce2d9;border-radius:8px;color:var(--ink);font-size:12px;padding:8px 11px}.table-wrap{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:12px;font-variant-numeric:tabular-nums;white-space:nowrap}th{background:#f4f6f0;color:#7b877a;font-weight:500;font-size:11px}th,td{text-align:right;padding:12px 26px;border-bottom:1px solid #eff1eb}th:first-child,td:first-child{text-align:left}td:nth-child(2){font-weight:650}tbody tr:hover{background:#fafbf6}.pagination{padding:16px 26px;display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:11px}.page-buttons{display:flex;align-items:center;gap:12px}.page-buttons button{border:1px solid var(--line);border-radius:6px;background:#fff;padding:4px 10px;color:var(--green)}button:disabled{opacity:.35;cursor:default}.notes{font-size:11px;color:var(--muted);padding:22px 4px 0;line-height:1.9}.notes p{margin:3px 0}footer{border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:15px;margin-top:30px;padding:22px 0 30px;font-size:11px;color:#8c978a}.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.stale{font-size:11px;color:#f5dfae;margin-top:7px}svg{flex-shrink:0}@media(min-width:900px){.settings{position:sticky;top:20px}}@media(max-width:850px){.wrap{padding:0 20px}.layout{grid-template-columns:290px minmax(0,1fr);gap:16px}.settings{padding:21px}.amount strong{font-size:39px}.monthly{padding:25px}.monthly-foot{flex-wrap:wrap}.stat{padding:18px}.stat strong{font-size:23px}.chart-meta{gap:8px}.hero h1{font-size:30px}}@media(max-width:680px){header{height:70px}.topnote{display:none}.hero{padding:29px 0 23px}.hero h1{font-size:28px}.hero-tag{display:none}.hero p{font-size:12px}.layout{grid-template-columns:1fr}.settings{padding:23px}.form-fields{grid-template-columns:1fr 1fr;gap:18px}.full{grid-column:1/-1}.form-fields>div:first-child{grid-column:1/-1}.method-note{min-height:0}.aside-note{padding:12px 5px 2px}.results{gap:14px}.amount strong{font-size:46px}.stat strong{font-size:24px}.stat{padding:17px}.schedule{margin-top:20px}.schedule-head{padding:20px 18px;align-items:start;flex-direction:column}.actions{width:100%;justify-content:space-between}th,td{padding:12px 16px}.pagination{padding:15px}.chart-card{padding:22px 20px}.chart-meta{font-size:9px}.section-title{font-size:16px}footer{font-size:10px}.monthly-foot{font-size:10px}}@media(prefers-reduced-motion:reduce){*{transition:none!important}}@media print{body{background:#fff}.wrap{max-width:none;padding:0}.hero{padding:20px 0}.layout{grid-template-columns:260px 1fr}.settings{position:static}.primary,.reset,.presets,.actions,.page-buttons,.hero-tag,.aside-note{display:none}.monthly{color:#203d35;background:#eef3eb;print-color-adjust:exact}.monthly-label,.monthly-foot,.monthly-foot b,.amount small,.pill{color:#203d35}.card{break-inside:avoid}.schedule{break-inside:auto}.notes{padding-top:12px}footer{margin-top:15px}.stale{color:#805000}}
+@media(max-width:680px){.amount strong{font-size:clamp(26px,8vw,46px)}.stat strong{font-size:clamp(18px,5.3vw,24px);overflow-wrap:anywhere}.stat strong small{display:block;margin:2px 0 0;font-size:10px}}
+
+[hidden]{display:none!important}.mode-picker{display:flex;gap:6px;padding:5px;border:1px solid var(--line);border-radius:13px;background:#edf1e7;margin:0 0 23px;width:fit-content;max-width:100%}.mode-picker button{border:0;border-radius:9px;background:transparent;padding:10px 19px;color:#67786b;font-size:13px}.mode-picker button[aria-pressed=true]{color:var(--green);background:#fff;box-shadow:0 2px 7px #203d3510;font-weight:700}.policy-fields{border:0;margin:0;padding:18px;background:#f4f7ef;border-radius:12px;min-width:0;display:grid;gap:16px}.policy-fields legend{padding:0;font-size:13px;font-weight:650;float:left;margin-bottom:8px;width:100%}.policy-note{font-size:11px;color:#65775e;line-height:1.9;margin:0}.policy-note a,.notes a{color:var(--green)}.policy-fields .input-box{background:#fff}.policy-fields .input-box input{font-size:20px}.rate-steps{display:grid;gap:3px;font-size:11px}.rate-step{display:flex;justify-content:space-between;gap:8px}.rate-step b{font-weight:650;color:var(--green)}.stages{overflow:hidden}.stages .section-title{padding:22px 24px 0}.stages>.sub{padding:0 24px 16px}.stages th,.stages td{padding:11px 18px}.stage-name small{display:block;font-size:10px;color:var(--muted);font-weight:400}.stage-name{font-weight:650}.compare{padding:19px 24px;display:grid;grid-template-columns:1fr 1fr;gap:15px;background:#f2f6eb}.compare span{display:block;font-size:11px;color:var(--muted)}.compare strong{font-size:23px;font-variant-numeric:tabular-nums}.compare small{font-size:11px;color:var(--muted)}.stage-explanation{padding:13px 24px;font-size:11px;color:var(--muted);line-height:1.8}.stage-explanation p{margin:4px 0}.result-mode{font-size:10px;color:#d9edb0;margin-bottom:5px;letter-spacing:1px}.table-hint{display:block;padding:0 24px 10px;color:var(--muted);font-size:10px}.settings:has(#policyFields:not([hidden])){position:static}.schedule td,.schedule th{padding-left:20px;padding-right:20px}@media(max-width:680px){.mode-picker{width:100%}.mode-picker button{padding:10px 8px;flex:1;font-size:12px}.policy-fields{grid-column:1/-1}.compare{padding:17px 18px;gap:8px}.compare strong{font-size:20px}.stages .section-title{padding:20px 18px 0}.stages>.sub{padding-left:18px;padding-right:18px}.stage-explanation{padding:13px 18px}}@media print{.mode-picker{display:none}.compare{print-color-adjust:exact}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><div class="brand"><span class="logo"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 11 12 4l9 7M6 10v10h12V10M10 20v-7h4v7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>好好成家</div><span class="topnote">A LITTLE PLAN, A BETTER HOME.</span></header>
+<main>
+<div class="hero"><div><div class="eyebrow">HOME LOAN CALCULATOR</div><h1>離理想的家，再近一步。</h1><p>把房貸算清楚，為每個月的生活留一點餘裕。</p></div><div class="hero-tag">單純試算・安心規劃</div></div>
+<div class="mode-picker" role="group" aria-label="選擇試算模式"><button type="button" data-mode="basic" aria-pressed="true">基本房貸試算</button><button type="button" data-mode="qingan" aria-pressed="false">青安 3.0・3+3 補貼</button></div>
+<div class="layout">
+<aside><form id="loanForm" class="card settings"><h2 class="section-title">你的貸款計畫</h2><p class="sub">填入條件，看看每個月的負擔。</p><div class="form-fields">
+<div><div class="label-row"><label for="principal">貸款金額</label><small>以新臺幣計算</small></div><div class="input-box"><input id="principal" name="principal" type="number" min="1" max="100000" step="0.1" value="1000" inputmode="decimal" required><span class="unit">萬元</span></div><div class="presets" aria-label="貸款金額快速選擇"><button class="preset" type="button" data-field="principal" data-value="500">500 萬</button><button class="preset" type="button" data-field="principal" data-value="1000">1,000 萬</button><button class="preset" type="button" data-field="principal" data-value="1500">1,500 萬</button></div></div>
+<div id="basicRateField"><div class="label-row"><label for="rate">年利率</label></div><div class="input-box"><input id="rate" name="rate" type="number" min="0" max="20" step="0.001" value="2.2" inputmode="decimal" required><span class="unit">%</span></div></div>
+<div><div class="label-row"><label for="years">貸款年限</label></div><div class="input-box"><input id="years" name="years" type="number" min="1" max="40" step="1" value="30" inputmode="numeric" required><span class="unit">年</span></div></div>
+<div class="full"><div class="presets" aria-label="貸款年限快速選擇"><button class="preset" type="button" data-field="years" data-value="20">20 年</button><button class="preset" type="button" data-field="years" data-value="30">30 年</button><button class="preset" type="button" data-field="years" data-value="40">40 年</button></div></div>
+<fieldset class="policy-fields full" id="policyFields" hidden disabled><legend>青安 3.0｜新貸戶 3+3</legend>
+<p class="policy-note">前 3 年優惠 0.5 個百分點，之後每年減少 0.125 個百分點，第 7 年起不再補貼。</p>
+<div><div class="label-row"><label for="qinganRate">補貼前貸款年利率</label></div><div class="input-box"><input id="qinganRate" type="number" min="0" max="20" step="0.001" value="2.275" inputmode="decimal" required><span class="unit">%</span></div></div>
+<div class="rate-steps" id="rateSteps" aria-label="各階段優惠後年利率"></div>
+<div><div class="label-row"><label for="graceYears">寬限期</label><small>包含在貸款年限內</small></div><div class="input-box"><input id="graceYears" type="number" min="0" max="5" step="1" value="0" inputmode="numeric" required><span class="unit">年</span></div><p class="policy-note">0 年為無寬限期；寬限期只付利息、不還本金。</p></div>
+<p class="policy-note">一般額度最高 1,000 萬；新婚家庭最高 1,200 萬；育有未成年子女家庭最高 1,500 萬。此處供現金流試算，資格與額度依銀行審核。</p>
+<p class="policy-note"><a href="https://www.mof.gov.tw/singlehtml/384fb3077bb349ea973e7fc6f13b6974?cntId=482aa9c142b34abc83750cb64c15cb11" target="_blank" rel="noopener noreferrer">財政部 2026/07/16 公告 ↗</a></p>
+</fieldset>
+<div class="full"><span class="field-label" id="methodLabel">還款方式</span><div class="methods" role="group" aria-labelledby="methodLabel"><button class="method" type="button" data-method="annuity" aria-pressed="true">本息平均攤還</button><button class="method" type="button" data-method="principal" aria-pressed="false">本金平均攤還</button></div><p class="method-note" id="methodNote">每月繳款固定，前期利息占比較高。</p></div>
+<div class="full"><button class="primary" type="submit">開始試算 <span aria-hidden="true">↗</span></button><button class="reset" type="reset">重設為預設值</button><p class="error" id="error" role="alert" hidden></p></div>
+</div></form><div class="aside-note"><span aria-hidden="true">ⓘ</span><span>所有計算都在你的瀏覽器中完成。<br>不需登入，也不會傳送你的貸款資料。</span></div></aside>
+<section class="results" aria-label="房貸試算結果">
+<div class="monthly"><div class="result-mode" id="resultMode">基本房貸試算</div><div class="monthly-top"><span class="monthly-label" id="paymentLabel">預估每月繳款</span><span class="pill" id="methodBadge">本息平均攤還</span></div><div class="amount"><small>NT$</small><strong id="monthlyPayment">—</strong><small>/ 月</small></div><div id="paymentHint" style="font-size:11px;color:#d7e5d5">依固定利率估算，每月繳款相同</div><div class="monthly-foot"><span>貸款 <b id="loanSummary">—</b></span><span>首期利息 <b id="firstInterest">—</b></span></div><div class="stale" id="stale" hidden>條件已變更，請按「開始試算」更新結果。</div></div>
+<div class="stats"><div class="card stat"><div class="stat-label"><span class="dot"></span>預估總利息</div><strong><span id="totalInterest">—</span><small>元</small></strong><div class="stat-caption" id="interestCaption">整段貸款期間的利息支出</div></div><div class="card stat"><div class="stat-label"><span class="dot" style="background:var(--green)"></span>本息合計</div><strong><span id="totalPayment">—</span><small>元</small></strong><div class="stat-caption">貸款本金 ＋ 總利息</div></div></div>
+<section class="card stages" id="stageResults" aria-labelledby="stagesTitle" hidden><h2 class="section-title" id="stagesTitle">3+3 之後，月付金怎麼變？</h2><p class="sub">分階段看利率、繳款與利息，提早規劃補貼退場。</p><span class="table-hint">金額單位：新臺幣元；表格可左右滑動。</span><div class="table-wrap"><table><caption class="sr-only">3+3 各階段還款比較</caption><thead><tr><th scope="col">階段／期數</th><th scope="col">優惠後年利率</th><th scope="col">階段首月繳款</th><th scope="col">階段末月繳款</th><th scope="col">階段利息合計</th></tr></thead><tbody id="stageBody"></tbody></table></div><div class="compare"><div><span>相較全期無補貼，少付總利息</span><strong id="interestSaved">—</strong><small> 元</small></div><div><span>相同條件、無補貼的總利息</span><strong id="unsubsidizedInterest">—</strong><small> 元</small></div></div><div class="stage-explanation"><p id="exitComparison"></p><p id="policyAssumptions"></p><p id="amountNotice"></p></div></section>
+<div class="card chart-card"><div class="card-top"><h2 class="section-title">看見還款的進度</h2><div class="chart-meta"><span class="legend"><span class="legend-line"></span>剩餘本金</span></div></div><p class="sub">每一次繳款，都讓家的輪廓更清晰。</p><svg class="chart" id="balanceChart" viewBox="0 0 620 190" role="img" aria-labelledby="chartTitle chartDesc"><title id="chartTitle">貸款剩餘本金趨勢</title><desc id="chartDesc">剩餘本金隨還款逐期減少，至貸款期末歸零。</desc></svg><div class="cost"><span id="principalRatio">本金 —</span><span id="interestRatio">利息 —</span><div class="cost-bar" role="img" id="costBar" aria-label="本息占比"><span id="principalBar"></span><span id="interestBar"></span></div></div></div>
+</section>
+</div>
+<section class="card schedule" aria-labelledby="scheduleTitle"><div class="schedule-head"><div><h2 class="section-title" id="scheduleTitle">每一筆還款，都有跡可循</h2><p class="sub">拆解本金與利息，掌握完整還款明細。</p></div><div class="actions"><label class="sr-only" for="groupBy">明細顯示方式</label><select id="groupBy"><option value="year">每年彙總</option><option value="month">每月明細</option></select><button class="outline" type="button" id="export">↓ 匯出 CSV</button><button class="outline" type="button" id="print">列印</button></div></div><div class="table-wrap"><table><caption class="sr-only">房貸還款明細，金額單位為新臺幣元</caption><thead><tr><th id="periodHead" scope="col">年度</th><th scope="col">繳款金額（元）</th><th scope="col">償還本金（元）</th><th scope="col">支付利息（元）</th><th scope="col">剩餘本金（元）</th><th id="rateHead" scope="col" hidden>年利率</th></tr></thead><tbody id="scheduleBody"></tbody></table></div><div class="pagination"><span id="rowInfo"></span><div class="page-buttons"><button type="button" id="prev" aria-label="上一頁">←</button><span id="pageInfo"></span><button type="button" id="next" aria-label="下一頁">→</button></div></div></section>
+<div class="notes"><p id="calculationNote">試算說明：以固定年利率、按月計息，假設無寬限期、無提前還款；未包含開辦費、保險費等其他費用。年度為貸款起算後每 12 期。</p><p>金額以完整精度計算後四捨五入顯示至元，明細加總可能有些微尾差；實際繳款、利率及計息方式依銀行契約為準。</p></div>
+<p id="status" class="sr-only" role="status" aria-live="polite"></p>
+</main><footer><span>好好成家 · 把未來，慢慢算進生活。</span><span>新臺幣 TWD / 房貸與分段補貼試算</span></footer>
+</div>
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+const money = n => new Intl.NumberFormat('zh-TW',{maximumFractionDigits:0}).format(Math.round(n));
+let selectedMethod = 'annuity', selectedMode = 'basic', result = null, page = 0;
+const pageSize = 12;
+function calculateLoan(principal, annualRate, years, method='annuity') {
+  if (!Number.isFinite(principal) || principal <= 0 || !Number.isFinite(annualRate) || annualRate < 0 || annualRate > 20 || !Number.isInteger(years) || years < 1 || years > 40 || !['annuity','principal'].includes(method)) throw new Error('請確認貸款金額、年利率與貸款年限。');
+  const months = years * 12, r = annualRate / 1200;
+  const fixed = r === 0 ? principal / months : principal * r / (-Math.expm1(-months * Math.log1p(r)));
+  const rows = []; let balance = principal, interestTotal = 0;
+  for(let month=1; month<=months; month++) {
+    const interest = balance * r;
+    const capital = month === months ? balance : Math.min(balance, method === 'annuity' ? fixed - interest : principal / months);
+    balance = Math.max(0, balance - capital);
+    rows.push({period:month,payment:capital+interest,capital,interest,balance,rate:annualRate});
+    interestTotal += interest;
+  }
+  return {principal,annualRate,years,method,months,rows,interestTotal,total:principal+interestTotal};
+}
+const subsidyStages = [
+  {from:1,to:36,label:'第 1–3 年',discount:0.5},
+  {from:37,to:48,label:'第 4 年',discount:0.375},
+  {from:49,to:60,label:'第 5 年',discount:0.25},
+  {from:61,to:72,label:'第 6 年',discount:0.125},
+  {from:73,to:480,label:'第 7 年起',discount:0}
+];
+const rateText = n => n.toFixed(3)+'%';
+function calculateQinganLoan(principal, annualRate, years, method='annuity', graceYears=0, subsidized=true) {
+  calculateLoan(principal,annualRate,years,method);
+  if(!Number.isInteger(graceYears)||graceYears<0||graceYears>5||graceYears>=years)throw new Error('寬限期需為 0–5 年的整數，且必須小於貸款年限。');
+  const months=years*12,graceMonths=graceYears*12,rows=[];
+  let balance=principal,interestTotal=0,fixed=0,previousRate=null;
+  for(let month=1;month<=months;month++){
+    const stage=subsidyStages.find(s=>month>=s.from&&month<=s.to);
+    const rate=Math.max(0,annualRate-(subsidized?stage.discount:0)),r=rate/1200,isGrace=month<=graceMonths;
+    if(!isGrace&&(previousRate!==rate||month===graceMonths+1)) {
+      const remaining=months-month+1;
+      fixed=r===0?balance/remaining:balance*r/(-Math.expm1(-remaining*Math.log1p(r)));
+    }
+    const interest=balance*r;
+    const capital=isGrace?0:month===months?balance:Math.min(balance,method==='annuity'?Math.max(0,fixed-interest):principal/(months-graceMonths));
+    balance=Math.max(0,balance-capital);interestTotal+=interest;
+    rows.push({period:month,payment:capital+interest,capital,interest,balance,rate,isGrace,stage:stage.label,discount:subsidized?stage.discount:0});
+    previousRate=rate;
+  }
+  return {principal,annualRate,years,method,months,rows,interestTotal,total:principal+interestTotal,graceYears,mode:'qingan',subsidized};
+}
+function updateRateSteps(){
+  const base=Number($('qinganRate').value);
+  $('rateSteps').innerHTML=subsidyStages.map(s=>`<div class="rate-step"><span>${s.label}（減 ${s.discount.toFixed(3)} 個百分點）</span><b>${Number.isFinite(base)&&$('qinganRate').value!==''?rateText(Math.max(0,base-s.discount)):'—'}</b></div>`).join('');
+}
+function setMode(mode){
+  selectedMode=mode;
+  document.querySelectorAll('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mode===mode)));
+  const policy=mode==='qingan';
+  $('policyFields').hidden=!policy;$('policyFields').disabled=!policy;
+  $('basicRateField').hidden=policy;$('rate').disabled=policy;
+  setMethod(selectedMethod);updateRateSteps();
+}
+function renderStages(){
+  const x=result,policy=x.mode==='qingan';$('stageResults').hidden=!policy;
+  if(!policy)return;
+  const groups=[];
+  x.rows.forEach(row=>{let group=groups.at(-1);if(!group||group.stage!==row.stage||group.isGrace!==row.isGrace){group={stage:row.stage,isGrace:row.isGrace,rows:[]};groups.push(group);}group.rows.push(row);});
+  $('stageBody').innerHTML=groups.map(g=>{const first=g.rows[0],last=g.rows.at(-1);return `<tr><td class="stage-name">${g.stage}<small>第 ${first.period}–${last.period} 期${g.isGrace?'・只繳息':'・攤還本息'}</small></td><td>${rateText(first.rate)}</td><td>${money(first.payment)}</td><td>${money(last.payment)}</td><td>${money(g.rows.reduce((sum,r)=>sum+r.interest,0))}</td></tr>`;}).join('');
+  const baseline=calculateQinganLoan(x.principal,x.annualRate,x.years,x.method,x.graceYears,false);
+  x.unsubsidizedInterest=baseline.interestTotal;x.interestSaved=baseline.interestTotal-x.interestTotal;
+  $('interestSaved').textContent=money(x.interestSaved);$('unsubsidizedInterest').textContent=money(baseline.interestTotal);
+  if(x.months>=73){const delta=x.rows[72].payment-x.rows[0].payment;$('exitComparison').textContent=`第 7 年首月（第 73 期）約 ${money(x.rows[72].payment)} 元，比首月${delta>=0?'增加':'減少'} ${money(Math.abs(delta))} 元${x.graceYears?'（包含寬限期結束的影響）':''}。`;}
+  else $('exitComparison').textContent='本貸款於第 7 年前還清，因此沒有補貼全數退場後的繳款。';
+  $('policyAssumptions').textContent=`以新貸戶自撥貸日起算補貼，補貼前利率 ${rateText(x.annualRate)} 全期不變；優惠後利率最低以 0% 計。${x.method==='annuity'?'利率變動或寬限期結束時，以剩餘本金與剩餘期數重算月付金。':'寬限期後，每月攤還固定本金，利息依當期優惠後利率計算。'}無補貼比較採相同金額、年限、還款方式與寬限期。`;
+  $('amountNotice').textContent=x.principal>15000000?'目前試算金額超過青安 3.0 最高 1,500 萬額度，屬假設情境；超額部分未拆分為一般房貸。':'本試算不判定申貸資格；可貸額度與成數依家庭條件及銀行核定。';
+}
+function setMethod(method) {
+  selectedMethod = method;
+  document.querySelectorAll('[data-method]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.method === method)));
+  $('methodNote').textContent = selectedMode==='qingan' ? (method==='annuity'?'各利率階段內月付金固定；利率調整或寬限期結束時重算。':'寬限期後每月還固定本金，利息隨本金及階段利率變動。') : (method === 'annuity' ? '每月繳款固定，前期利息占比較高。' : '每月償還固定本金，繳款金額逐月遞減。');
+}
+function syncPresets(){document.querySelectorAll('[data-field]').forEach(b=>b.setAttribute('aria-pressed',String(Number($(b.dataset.field).value) === Number(b.dataset.value))));}
+function markChanged(){syncPresets();updateRateSteps();if(result)$('stale').hidden=false;}
+function calculateAndRender() {
+  if(!$('loanForm').reportValidity())return;
+  try {
+    const principal=Number($('principal').value)*10000,years=Number($('years').value);
+    result=selectedMode==='qingan'?calculateQinganLoan(principal,Number($('qinganRate').value),years,selectedMethod,Number($('graceYears').value)):calculateLoan(principal,Number($('rate').value),years,selectedMethod);
+    $('error').hidden=true; $('stale').hidden=true; page=0;
+    const x=result, isFixed=x.method==='annuity',policy=x.mode==='qingan';
+    $('resultMode').textContent=policy?'青安 3.0・3+3 補貼試算':'基本房貸試算';
+    $('monthlyPayment').textContent=money(x.rows[0].payment);
+    $('paymentLabel').textContent=policy?(x.graceYears?'預估首月繳息（寬限期）':'預估首月繳款'):(isFixed?'預估每月繳款':'預估首月繳款');
+    $('methodBadge').textContent=isFixed?'本息平均攤還':'本金平均攤還';
+    $('paymentHint').textContent=policy?`首月年利率 ${rateText(x.rows[0].rate)}；後續各階段繳款請見下表`:isFixed?'依固定利率估算，每月繳款相同':`逐月遞減約 ${money(x.principal/x.months*x.annualRate/1200)} 元，末月約 ${money(x.rows.at(-1).payment)} 元`;
+    $('loanSummary').textContent=`${money(x.principal/10000)} 萬 · ${x.years} 年 · ${x.months} 期`;
+    $('firstInterest').textContent=`${money(x.rows[0].interest)} 元`;
+    $('totalInterest').textContent=money(x.interestTotal); $('totalPayment').textContent=money(x.total);
+    $('interestCaption').textContent=`約為貸款本金的 ${(x.interestTotal/x.principal*100).toFixed(1)}%`;
+    const share=x.principal/x.total*100;
+    $('principalRatio').textContent=`本金 ${share.toFixed(1)}%`;
+    $('interestRatio').textContent=`利息 ${(100-share).toFixed(1)}%`;
+    $('principalBar').style.width=share+'%'; $('interestBar').style.width=(100-share)+'%';
+    $('costBar').setAttribute('aria-label',`總繳款中，本金占 ${share.toFixed(1)}%，利息占 ${(100-share).toFixed(1)}%`);
+    renderStages();renderChart();renderTable();syncPresets();
+    $('calculationNote').textContent=policy?'試算說明：採新貸戶一段式機動利率的 3+3 優惠架構，假設補貼前利率全期不變，按月計息，寬限期包含在總年限內。未模擬舊戶補貼已使用年數、提前還款、機動升降息或其他費用。':'試算說明：以固定年利率、按月計息，假設無寬限期、無提前還款；未包含開辦費、保險費等其他費用。年度為貸款起算後每 12 期。';
+    $('status').textContent=`已更新試算，${!policy&&isFixed?'每月':'首月'}繳款 ${money(x.rows[0].payment)} 元，總利息 ${money(x.interestTotal)} 元。`;
+  }catch(e){$('error').textContent=e.message;$('error').hidden=false;}
+}
+function renderChart(){
+  const x=result,left=45,right=605,top=13,bottom=156;
+  let grid='';
+  for(let i=0;i<=4;i++){const y=top+(bottom-top)*i/4;grid+=`<line x1="${left}" y1="${y}" x2="${right}" y2="${y}" stroke="#e8ece3" stroke-dasharray="3 5"/><text x="${left-8}" y="${y+4}" text-anchor="end">${money(x.principal/10000*(1-i/4))}萬</text>`;}
+  const points=[[left,bottom-(bottom-top)],...x.rows.filter(row=>row.period%12===0).map(row=>[left+(right-left)*row.period/x.months,bottom-(bottom-top)*row.balance/x.principal])];
+  const line='M'+points.map(p=>p.join(',')).join(' L');
+  for(let i=0;i<=4;i++){const xx=left+(right-left)*i/4;grid+=`<text x="${xx}" y="180" text-anchor="${i===0?'start':i===4?'end':'middle'}">${Number((x.years*i/4).toFixed(1))} 年</text>`;}
+  $('balanceChart').innerHTML=`<title id="chartTitle">貸款剩餘本金趨勢</title><desc id="chartDesc">本金 ${money(x.principal)} 元，經 ${x.years} 年還清。</desc><defs><linearGradient id="fill" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#dbe8c9" stop-opacity=".8"/><stop offset="100%" stop-color="#f6f9f2" stop-opacity=".4"/></linearGradient></defs>${grid}<path d="${line} L${right},${bottom} L${left},${bottom} Z" fill="url(#fill)"/><path d="${line}" stroke="#175d50" stroke-width="2.5" fill="none" stroke-linecap="round"/><circle cx="${right}" cy="${bottom}" r="4" fill="#175d50"/>`;
+}
+function tableRows(){
+  if($('groupBy').value==='month')return result.rows;
+  const years=[];
+  for(let i=0;i<result.years;i++){const group=result.rows.slice(i*12,(i+1)*12);years.push({period:i+1,payment:group.reduce((s,r)=>s+r.payment,0),capital:group.reduce((s,r)=>s+r.capital,0),interest:group.reduce((s,r)=>s+r.interest,0),balance:group.at(-1).balance,rate:group[0].rate,rateEnd:group.at(-1).rate});}
+  return years;
+}
+function renderTable(){
+  const rows=tableRows(),count=Math.ceil(rows.length/pageSize); page=Math.max(0,Math.min(page,count-1));
+  const annual=$('groupBy').value==='year',policy=result.mode==='qingan'; $('periodHead').textContent=annual?'年度':'期數';$('rateHead').hidden=!policy;
+  $('scheduleBody').innerHTML=rows.slice(page*pageSize,(page+1)*pageSize).map(r=>`<tr><td>第 ${r.period} ${annual?'年':'期'}</td><td>${money(r.payment)}</td><td>${money(r.capital)}</td><td>${money(r.interest)}</td><td>${money(r.balance)}</td>${policy?`<td>${rateText(r.rate)}${r.rateEnd!==undefined&&r.rateEnd!==r.rate?' → '+rateText(r.rateEnd):''}</td>`:''}</tr>`).join('');
+  $('rowInfo').textContent=`顯示 ${page*pageSize+1}–${Math.min((page+1)*pageSize,rows.length)} 筆，共 ${rows.length} 筆`;
+  $('pageInfo').textContent=`${page+1} / ${count}`;$('prev').disabled=page===0;$('next').disabled=page===count-1;
+}
+$('loanForm').addEventListener('submit',e=>{e.preventDefault();calculateAndRender();});
+$('loanForm').addEventListener('input',markChanged);
+document.querySelectorAll('[data-field]').forEach(b=>b.addEventListener('click',()=>{$(b.dataset.field).value=b.dataset.value;markChanged();}));
+document.querySelectorAll('[data-method]').forEach(b=>b.addEventListener('click',()=>{setMethod(b.dataset.method);markChanged();}));
+document.querySelectorAll('[data-mode]').forEach(b=>b.addEventListener('click',()=>{setMode(b.dataset.mode);markChanged();calculateAndRender();}));
+$('loanForm').addEventListener('reset',()=>{setMethod('annuity');setTimeout(()=>{updateRateSteps();calculateAndRender();},0);});
+$('groupBy').addEventListener('change',()=>{page=0;renderTable();});
+$('prev').addEventListener('click',()=>{page--;renderTable();});$('next').addEventListener('click',()=>{page++;renderTable();});
+$('export').addEventListener('click',()=>{
+  const x=result,policy=x.mode==='qingan';
+  const rows=[['房貸試算（新臺幣元）'],['貸款金額',x.principal],['年利率（%）',x.annualRate],['年限',x.years],['還款方式',x.method==='annuity'?'本息平均攤還':'本金平均攤還']];
+  if(policy)rows.push(['試算模式','青安3.0新貸戶3+3'],['補貼前利率（%）',x.annualRate],['寬限期（年）',x.graceYears],['第1至3年優惠（百分點）',0.5],['第4年優惠（百分點）',0.375],['第5年優惠（百分點）',0.25],['第6年優惠（百分點）',0.125],['第7年起優惠（百分點）',0],['無補貼總利息',x.unsubsidizedInterest.toFixed(2)],['相較無補貼少付總利息',x.interestSaved.toFixed(2)],['試算假設','新貸戶自撥貸起算；補貼前利率全期固定；利率切換或寬限期結束時重算本息月付金']);
+  rows.push(['期數','繳款金額','償還本金','支付利息','剩餘本金',...(policy?['優惠後年利率（%）','優惠（百分點）','階段','寬限期']:[])],...x.rows.map(r=>[r.period,...[r.payment,r.capital,r.interest,r.balance].map(n=>n.toFixed(2)),...(policy?[r.rate.toFixed(3),r.discount.toFixed(3),r.stage,r.isGrace?'是':'否']:[])]));
+  const blob=new Blob(['\uFEFF'+rows.map(r=>r.join(',')).join('\r\n')],{type:'text/csv;charset=utf-8;'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=policy?'青安3.0還款明細.csv':'房貸還款明細.csv';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
+});
+$('print').addEventListener('click',()=>window.print());
+updateRateSteps();calculateAndRender();
+</script>
+</body>
+</html>

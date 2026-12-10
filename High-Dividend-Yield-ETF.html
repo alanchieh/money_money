@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>高股息ETF｜稅後配息與本金試算</title>
+  <meta name="description" content="快捷帶入0056、00878、00919、00713、00929，估算每季稅後目標所需本金。">
+  <style>:root{font-family:Inter,"Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif;color:#182b35;background:#f3f6f8;font-synthesis:none;font-size:16px;--green:#087b63;--line:#e3e9ed;--muted:#5e707a}*{box-sizing:border-box}body{margin:0}a{color:var(--green)}button,input,select{font:inherit}button{cursor:pointer}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #22ae8f;outline-offset:3px}input,select{width:100%;min-width:0;border:1px solid #cfdbe1;border-radius:9px;background:#fff;color:#182b35;padding:11px 12px;line-height:1.35;min-height:46px}input:focus,select:focus{border-color:var(--green)}select{appearance:none;padding-right:34px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath fill='none' stroke='%23536570' stroke-width='1.6' d='m1 1 5 5 5-5'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center}input[type=number]{font-variant-numeric:tabular-nums}label{font-size:.9rem;font-weight:600;display:block;margin:18px 0 7px}label span{color:var(--muted);font-weight:400;font-size:.875rem;margin-left:4px}h1,h2,h3,p{margin:0}h1{font-size:clamp(1.9rem,3.3vw,2.75rem);letter-spacing:-.05em;line-height:1.4;font-weight:750}h2{font-size:1.12rem;letter-spacing:-.02em}h3{font-size:1rem}.top{height:76px;border-bottom:1px solid var(--line);background:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 max(24px,calc((100vw - 1360px)/2));gap:20px}.brand{text-decoration:none;display:flex;align-items:center;gap:10px;color:#152f38;font-weight:750;white-space:nowrap}.brand-icon{background:#0b705c;color:#fff;font-size:1.5rem;width:35px;height:35px;display:grid;place-items:center;border-radius:9px}.tag{font-size:.875rem;color:var(--green);background:#e9f6f1;border-radius:5px;padding:5px 8px;margin-left:5px}.top-note{font-size:.875rem;color:var(--muted)}main{max-width:1408px;margin:auto;padding:42px 24px}.intro{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;margin-bottom:32px}.eyebrow{font-size:.875rem;letter-spacing:.06em;color:var(--green);font-weight:650;margin-bottom:8px}.sub{color:var(--muted);line-height:1.8;margin-top:13px;max-width:760px}.intro-note{white-space:nowrap;text-align:right;padding-bottom:3px;font-size:.875rem;color:#48616b}.intro-note small{display:block;font-size:.8125rem;color:var(--muted);margin-top:6px}.mobile-break{display:none}.layout{display:grid;grid-template-columns:330px minmax(0,1fr);gap:24px;align-items:start}.panel{background:#fff;border:1px solid var(--line);border-radius:15px;padding:24px}.settings{position:sticky;top:20px}.section-heading{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:20px}.text-button{padding:4px 0;border:0;background:none;color:var(--green);font-size:.875rem;font-weight:600}.hint{font-size:.8125rem;color:var(--muted);line-height:1.75;margin-top:9px}.input-pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}.divider{border-top:1px solid var(--line);margin:24px 0}.toggle{display:flex;align-items:center;gap:9px;line-height:1.5}.toggle input{width:18px;min-height:18px;height:18px;accent-color:var(--green);flex-shrink:0}.toggle span{color:#182b35;font-size:.9rem}.results{display:flex;flex-direction:column;gap:20px;min-width:0}.dividends .section-heading select{max-width:270px;font-size:.875rem}.quarter-inputs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}.quarter-input{background:#f5f8fa;border:1px solid #e8edf0;border-radius:10px;padding:14px}.quarter-input h3{font-size:.9rem}.quarter-input label{font-size:.8125rem;font-weight:400;margin-top:12px;color:#526872}.quarter-input input{padding:8px;min-height:40px}.hero{background:#103e39;background-image:radial-gradient(ellipse at top right,#205d50 0,transparent 65%);border-radius:16px;padding:28px 30px;color:#fff;margin-bottom:20px}.hero-top{display:flex;justify-content:space-between;gap:15px;font-size:.875rem;color:#c1e7db}.hero-badge{font-size:.8125rem;color:#cae1d9}.hero-label{margin-top:25px;font-size:.9rem;color:#c1dcd5}.capital{display:flex;align-items:baseline;gap:12px;margin-top:4px;font-variant-numeric:tabular-nums}.capital>span:first-child{font-size:clamp(2.6rem,5.3vw,4rem);line-height:1.3;letter-spacing:-.04em;font-weight:650}.capital-unit{font-size:1.1rem;color:#c2dfd6}.hero-detail{font-size:.875rem;line-height:1.8;color:#c2dfd6;margin-top:5px}.hero-bottom{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid #46736a;gap:15px;margin-top:24px;padding-top:21px}.hero-bottom>div>span{font-size:.8125rem;color:#badbd1;display:block;margin-bottom:8px}.hero-bottom strong{font-size:1.35rem;font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums}.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:20px}.metrics .panel{padding:19px 20px}.metrics span{display:block;font-size:.875rem;color:var(--muted);line-height:1.5}.metrics strong{font-size:1.4rem;display:block;margin-top:8px;font-variant-numeric:tabular-nums}.cashflow{margin-bottom:20px}.legend{font-size:.8125rem;color:var(--muted);display:flex;align-items:center;gap:7px;white-space:nowrap}.legend i{width:9px;height:9px;border-radius:2px;background:#128f74}.chart{display:grid;grid-template-columns:repeat(4,1fr);gap:15px;margin:26px 0 22px;min-height:175px}.bar-col{display:flex;flex-direction:column;align-items:center;min-width:0}.bar-value{font-variant-numeric:tabular-nums;font-size:.875rem;font-weight:600;margin-bottom:9px}.bar-track{height:110px;width:100%;position:relative;display:flex;align-items:flex-end;background:linear-gradient(to top,#f1f5f6,#fff);border-bottom:1px solid #e4eaed}.bar-fill{width:55%;margin:auto auto 0;background:#15957c;border-radius:5px 5px 0 0;min-height:1px}.bar-target{position:absolute;left:0;right:0;border-top:1px dashed #b18e55;pointer-events:none}.bar-caption{font-size:.8125rem;margin-top:8px;color:var(--muted)}.table-wrap{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:.875rem;font-variant-numeric:tabular-nums;white-space:nowrap}th{font-weight:500;color:var(--muted);background:#f5f8fa}td,th{padding:13px 10px;text-align:right;border-bottom:1px solid #edf1f3}td:first-child,th:first-child{text-align:left}td:last-child{font-weight:650;color:#087b63}.notice{background:#edf7f3;border-radius:8px;padding:12px 15px;font-size:.875rem;color:#285c4e;line-height:1.7;margin-top:14px}.compare-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.method-card{border:1px solid #dfe7ea;border-radius:10px;padding:17px}.method-card.selected{border-color:#158b73;background:#f3faf7}.method-card strong{font-size:1.5rem;display:block;margin:10px 0 6px;font-variant-numeric:tabular-nums}.method-card p{font-size:.875rem;color:var(--muted);line-height:1.7}.method-title{display:flex;gap:8px;flex-wrap:wrap;align-items:center;font-size:.9rem;font-weight:600}.method-title small{font-size:.75rem;font-weight:500;border:1px solid #b9d8cc;border-radius:4px;padding:2px 5px;color:var(--green)}.muted{color:var(--muted);font-size:.8125rem}.rules{font-size:.875rem;line-height:1.8}summary{cursor:pointer;font-weight:600}.rules-body p{margin-top:15px;color:#536974}.rules-body ul{padding-left:20px}.rules-body li{margin:7px 0}footer{display:flex;justify-content:space-between;color:#6d7c84;font-size:.8125rem;padding:3px 2px 12px}.error{padding:16px;background:#fff0ed;border:1px solid #f3c3b8;border-radius:10px;line-height:1.7;color:#9d3929}.sr-only{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}input[aria-invalid=true]{border-color:#bc4d37;background:#fff9f7}@media(min-width:1450px){main{padding-top:50px}}@media(max-width:1120px){.intro-note{display:none}.layout{grid-template-columns:300px minmax(0,1fr);gap:18px}.panel{padding:20px}.quarter-inputs{gap:8px}.quarter-input{padding:10px}.hero-bottom strong{font-size:1.1rem}.dividends .section-heading{align-items:flex-start;flex-direction:column;gap:12px}.dividends .section-heading select{max-width:none}.metrics{gap:10px}.metrics .panel{padding:16px 12px}.metrics strong{font-size:1.2rem}.hero{padding:25px}.legend{display:none}}@media(max-width:800px){.layout{grid-template-columns:1fr}.settings{position:static}.intro{margin-bottom:25px}.top{height:65px;padding:0 20px}.top-note{font-size:.75rem}.brand{gap:7px;font-size:.9rem}.brand-icon{width:30px;height:30px}.tag{margin-left:0}main{padding:28px 16px}.settings{display:grid;grid-template-columns:1fr;}.quarter-inputs{gap:10px}.metrics strong{font-size:1.3rem}.hero-bottom strong{font-size:1.2rem}.dividends .section-heading{flex-direction:row;align-items:center}.dividends .section-heading select{max-width:270px}.legend{display:flex}}@media(max-width:520px){.top-note{display:none}.mobile-break{display:block}h1{font-size:1.9rem}.sub{font-size:.9rem}.panel{padding:19px 16px}.quarter-inputs{grid-template-columns:repeat(2,1fr);gap:12px}.quarter-input{padding:13px}.dividends .section-heading{align-items:flex-start;flex-direction:column}.dividends .section-heading select{max-width:none}.hero{padding:23px 20px}.hero-top{flex-direction:column;gap:7px}.hero-bottom{gap:10px;grid-template-columns:1fr 1fr}.hero-bottom>div:first-child{grid-column:1/-1}.hero-bottom strong{font-size:1.13rem}.capital>span:first-child{font-size:3.2rem}.metrics{grid-template-columns:1fr;gap:10px}.metrics .panel{display:flex;justify-content:space-between;align-items:center;padding:15px 16px}.metrics strong{margin:0;font-size:1.2rem}.compare-grid{grid-template-columns:1fr}.compare .section-heading{align-items:flex-start;flex-direction:column;gap:7px}.legend{display:none}.bar-value{font-size:.75rem}.chart{gap:8px}.bar-caption{font-size:.75rem}footer{gap:15px}.hero-badge{font-size:.75rem}}@media print{body{background:white}.top,footer,#reset-conditions{display:none}main{padding:0}.intro{margin:0 0 16px}.intro-note{display:none}.layout{display:block}.settings{position:static;display:block;break-inside:avoid;margin-bottom:20px}.hero,.panel{break-inside:avoid}.hero{print-color-adjust:exact}.results{gap:15px}.quarter-inputs{grid-template-columns:repeat(4,1fr)}.metrics{grid-template-columns:repeat(3,1fr)}.rules-body{display:block}.rules{break-before:page}h1{font-size:1.6rem}}
+
+.fund-picker{margin-bottom:24px}.fund-picker-top{display:flex;align-items:center;justify-content:space-between;gap:24px}.fund-select{min-width:280px}.fund-select label{margin:0 0 7px}.quick-etfs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin:22px 0}.quick-etfs button{font-size:1.15rem;font-weight:650;letter-spacing:.03em;text-align:left;border:1px solid #d3e0e5;border-radius:10px;padding:14px 16px;background:#f8fafb;color:#2b414a}.quick-etfs button span{display:block;font-size:.875rem;font-weight:400;letter-spacing:0;margin-top:6px;line-height:1.5}.quick-etfs button[aria-pressed=true]{background:#eaf7f1;color:#08624e;border-color:#087b63;box-shadow:inset 0 0 0 1px #087b63}.fund-meta{display:grid;grid-template-columns:1fr 1fr 1.7fr;gap:20px;border-top:1px solid #e3e9ed;padding-top:19px}.fund-meta span{display:block;font-size:.8125rem;color:#5e707a;margin-bottom:7px}.fund-meta strong{font-size:.9rem;font-weight:600;line-height:1.7}.scenario-note{font-size:.875rem;line-height:1.8;color:#385a54;background:#edf6f2;border-radius:8px;padding:12px 14px;margin-bottom:16px}.monthly-details{margin-bottom:20px}.monthly-details .table-wrap{margin-top:16px}.quarter-inputs.monthly{grid-template-columns:repeat(3,minmax(0,1fr))}.quarter-input h3{line-height:1.7}.settings{position:static}@media(max-width:800px){.quick-etfs{grid-template-columns:repeat(3,minmax(0,1fr))}.fund-meta{grid-template-columns:1fr 1fr}.fund-meta>div:last-child{grid-column:1/-1}.fund-picker-top{align-items:flex-start;flex-direction:column}.fund-select{width:100%;min-width:0}}@media(max-width:520px){.quick-etfs{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.quick-etfs button{padding:12px}.quarter-inputs.monthly{grid-template-columns:repeat(2,minmax(0,1fr))}.fund-picker{padding:20px 16px}.fund-meta{gap:14px}}@media print{.quick-etfs,.fund-select,#reset-conditions{display:none}.fund-picker{break-inside:avoid}}
+</style>
+  
+</head>
+<body>
+<header class="top"><a class="brand" href="#"><span class="brand-icon">▥</span> 配息計畫 <span class="tag" id="brand-code">00878</span></a><span class="top-note">台灣稅務居民・2026 規則</span></header>
+<main>
+  <section class="intro"><div><p class="eyebrow">把配息目標，換算成實際本金</p><h1>每季實領 <span id="headline-target">18</span> 萬，<br class="mobile-break">需要準備多少？</h1><p class="sub">把所得稅、健保補充保費一起算進去。調整左側條件，即時查看張數與四季現金流。</p></div><div class="intro-note"><span>計算只在你的瀏覽器內進行</span><small>不傳送、不儲存你輸入的財務資料</small></div></section>
+  <section class="panel fund-picker">
+    <div class="fund-picker-top"><div><p class="eyebrow">一鍵帶入 ETF 資料</p><h2 id="fund-name">00878 國泰永續高股息</h2></div><div class="fund-select"><label for="etf-select">選擇 ETF</label><select id="etf-select"><option value="0056">0056 元大高股息</option><option value="00878" selected>00878 國泰永續高股息</option><option value="00919">00919 群益台灣精選高息</option><option value="00713">00713 元大台灣高息低波</option><option value="00929">00929 復華台灣科技優息</option></select></div></div>
+    <div id="quick-etfs" class="quick-etfs" role="group" aria-label="ETF快捷選單"><button type="button" data-code="0056" aria-pressed="false">0056 <span>元大高股息</span></button><button type="button" data-code="00878" aria-pressed="true">00878 <span>國泰永續高股息</span></button><button type="button" data-code="00919" aria-pressed="false">00919 <span>群益台灣精選高息</span></button><button type="button" data-code="00713" aria-pressed="false">00713 <span>元大台灣高息低波</span></button><button type="button" data-code="00929" aria-pressed="false">00929 <span>復華台灣科技優息</span></button></div>
+    <div class="fund-meta"><div><span>配息頻率</span><strong id="fund-frequency">季配</strong></div><div><span>常見除息月份</span><strong id="ex-months">2、5、8、11月</strong></div><div><span>常見入帳月份</span><strong id="pay-months">3、6、9、12月</strong></div></div><p class="hint" id="reference-payment"></p><p class="hint">切換會帶入參考股價、配息頻率、最近已確認配息及預估股利占比，改用最近一期重複全年情境；目標與個人稅務條件保留。所有數字仍可手動調整。</p>
+  </section>
+  <div class="layout">
+    <form id="settings" class="panel settings" novalidate>
+      <div class="section-heading"><h2>試算條件</h2><button type="button" id="reset-conditions" class="text-button">重設</button></div>
+      <label for="target">每季稅後目標 <span>元</span></label><input id="target" type="number" min="1" max="100000000" step="1" value="180000" required>
+      <label for="goal">達標方式</label><select id="goal"><option value="average">全年平均每季達標</option><option value="each">四季各自都達標</option></select>
+      <p class="hint" id="goal-hint">全年稅後合計至少72萬元；單季可能低於18萬元。</p>
+      <div class="input-pair"><div><label for="price">買入股價 <span>元／股</span></label><input id="price" type="number" min="0.01" max="10000" step="0.01" value="28.5" required></div><div><label for="fee">買進手續費 <span>%</span></label><input id="fee" type="number" min="0" max="1" step="0.0001" value="0.1425" required></div></div>
+      <p class="hint" id="price-note">參考股價非即時報價；手續費依券商實收。</p>
+      <div class="divider"></div><h3>個人稅務條件</h3>
+      <label for="method">股利計稅方式</label><select id="method"><option value="merged">合併計稅＋8.5%抵減</option><option value="separate">股利分開計稅 28%</option></select>
+      <label for="base">不含任何股利的全年所得淨額 <span>元</span></label><input id="base" type="number" min="0" max="1000000000" step="1" value="1000000" required><p class="hint">這是示範值，請改成你的數字。填扣除免稅額、扣除額後的所得淨額，並排除全戶股利；不是年薪。</p>
+      <label for="other">全戶其他全年股利所得 <span>元</span></label><input id="other" type="number" min="0" max="1000000000" step="1" value="0" required><p class="hint" id="other-note">排除本次ETF試算；用來計算跨級距與全戶8萬元抵減上限。</p>
+      <label class="toggle"><input id="nhi" type="checkbox" checked><span>計入健保補充保費 2.11%</span></label><p class="hint">一般身分：單次股利所得達2萬元，以全額計費，單次費基上限1,000萬元。具免扣資格可關閉。</p>
+      <label for="remit">每次配息匯費 <span>元</span></label><input id="remit" type="number" min="0" max="10000" step="1" value="0" required>
+    </form>
+    <div class="results">
+      <section class="panel dividends"><div class="section-heading"><div><p class="eyebrow">配息假設</p><h2 id="dividend-heading">四季配息與所得組成</h2></div><select id="preset" aria-label="配息情境"><option value="history" id="preset-history">2026入帳四期歷史參考</option><option value="latest">最近一期重複全年（假設）</option><option value="stress">每季合計0.60元、100%股利（假設）</option><option value="custom">自訂情境</option></select></div>
+      <p id="scenario-note" class="scenario-note"></p><div class="quarter-inputs" id="quarter-inputs"></div><p class="hint" id="payment-note"></p><p class="hint">股利占比指54C所得，占比以外僅按國內證券交易所得／本金返還處理。公告組成是預估，請以收益分配通知書更新；未來配息與組成會變動。</p>
+      </section>
+      <p id="error" class="error" role="alert" hidden></p>
+      <div id="result-content">
+      <section class="hero" aria-live="polite" aria-atomic="true"><div class="hero-top"><span id="result-goal">全年平均每季達標</span><span class="hero-badge">整張買進・含買進手續費</span></div><p class="hero-label">所需總投入</p><div class="capital"><span id="capital">—</span><span class="capital-unit">萬元</span></div><p id="capital-exact" class="hero-detail">—</p><div class="hero-bottom"><div><span>持有張數</span><strong id="lots">—</strong></div><div><span>平均每季稅後</span><strong id="average">—</strong></div><div><span>最低一季稅後</span><strong id="minimum">—</strong></div></div></section>
+      <section class="metrics"><div class="panel"><span>全年稅前配息</span><strong id="annual-gross">—</strong></div><div class="panel"><span>全年健保補充保費</span><strong id="annual-health">—</strong></div><div class="panel"><span id="fund-tax-label">ETF新增年度所得稅</span><strong id="annual-tax">—</strong></div></section>
+      <section class="panel cashflow"><div class="section-heading"><div><p class="eyebrow">同一持有張數，四季現金流不同</p><h2>每一季能用的錢</h2></div><span class="legend"><i></i>預留所得稅後</span></div><div id="chart" class="chart" aria-label="各季稅後金額與目標比較"></div><div class="table-wrap"><table><caption class="sr-only">四季配息、所得稅與健保補充保費明細，單位新臺幣元</caption><thead><tr><th>季別</th><th>稅前配息</th><th>健保費</th><th>發息入帳¹</th><th>所得稅預留²</th><th>稅後可用</th></tr></thead><tbody id="cash-rows"></tbody></table></div><p class="hint">¹ 發息入帳＝稅前配息－健保補充保費－匯費。² 所得稅通常於次年申報，此處將新增年度所得稅按各季股利所得比例預留，並非發息時扣稅。若新增稅額為負，另顯示可能減稅／退稅，不提前算入可用金額。</p><p id="refund-note" class="notice" hidden></p><p id="season-note" class="notice"></p></section>
+      <details class="panel monthly-details" id="monthly-details" hidden><summary>查看每月配息與健保費明細</summary><div class="table-wrap"><table><thead><tr><th>月份</th><th>稅前配息</th><th>股利費基</th><th>健保費</th><th>發息入帳</th><th>預留所得稅後</th></tr></thead><tbody id="monthly-rows"></tbody></table></div></details>
+      <section class="panel compare"><div class="section-heading"><h2>兩種報稅方式比較</h2><span class="muted">各自達成相同目標</span></div><div id="method-compare" class="compare-grid"></div><p class="hint">以本頁一般合併申報模型估算。實際股利計稅方式需全戶一致，應連同全戶所得及配偶分開計算方式一起評估。</p></section>
+      </div>
+      <details class="panel rules"><summary>計算規則、適用範圍與資料來源</summary><div class="rules-body"><p>適用台灣居住者個人、國內股利54C與一般健保身分。其餘配息只處理國內證券交易所得或本金返還；若有利息、海外所得或其他應稅所得，需另算。本頁未涵蓋最低稅負、非居住者、配偶薪資／所得分開計算、健保特殊減免或雇主已計入投保金額股利。</p><p>合併計稅：依2026（民國115）所得年度累進級距計算，門檻為61萬、138萬、277萬、519萬元；稅率5%、12%、20%、30%、40%。將「加入本次ETF股利後」與「加入前」之全戶估計稅額相減，股利抵減為8.5%、每戶每年上限8萬元。分開計稅：新增54C股利×28%，無8.5%抵減。所得淨額採單一非負基礎，未使用完的扣除額與報稅細項請另核算。</p><p>每次健保補充保費按股利費基判斷2萬元門檻，達門檻以全額計費，單次費基上限1,000萬元，元以下四捨五入。稅額及分攤為估算值；買進手續費向上取整，不包含分批買入最低手續費。未計賣出費用與證交稅。</p><p>快捷選單帶入各ETF最近已確認配息與預估組成，季配重複4次、月配重複12次，僅為未來一年情境假設。歷史情境採2026入帳的四次配息，可能包含前一年12月除息、當年1月入帳的期別；歷史金額不能當作未來預測。表中第1～4季依入帳月份對應曆季。月配ETF每次給付各自判斷健保門檻與匯費，再加總為季。已錯過除息資格者，無法領取過去這些配息。配息會反映於基金淨值，配息率不等於投資報酬率。</p><ul><li><a id="fund-source" href="https://www.twse.com.tw/zh/ETFortune/dividendList" target="_blank" rel="noopener">所選ETF配息與預估所得組成</a></li><li><a id="price-source" href="https://www.moneydj.com/etf/x/basic/basic0003.xdjhtm?etfid=00878.TW" target="_blank" rel="noopener">所選ETF參考股價資料</a></li><li><a href="https://gazette.nat.gov.tw/EG_FileManager/eguploadpub/eg031224/ch04/type3/gov30/num12/Eg.htm" target="_blank" rel="noopener">財政部公告：115年度所得稅級距</a></li><li><a href="https://www.etax.nat.gov.tw/etwmain/tax-info/understanding/tax-saving-manual/national/individual-income-tax/gLA3Vax" target="_blank" rel="noopener">財政部：股利合併／分開計稅與抵減上限</a></li><li><a href="https://www.nhi.gov.tw/ch/cp-4516-74b0f-2613-1.html" target="_blank" rel="noopener">健保署：2.11%費率與計費上下限</a></li></ul><p>資料核對：2026/12/10；參考股價統一採2026/12/9。此為離線資料快照，不會自動更新。數字為情境試算，配息與未來稅制仍依公告。</p></div></details>
+      <footer><span>高股息ETF 稅後配息計畫</span><button id="print" type="button" class="text-button">列印／另存 PDF</button></footer>
+    </div>
+  </div>
+</main>
+<script>
+(function(root){
+  const twse=code=>`https://www.twse.com.tw/zh/ETFortune/dividendList?endDate=2026&startDate=2025&stkNo=${code}`;
+  const moneydj=code=>`https://www.moneydj.com/etf/x/basic/basic0003.xdjhtm?etfid=${code}.TW&topc=`;
+  const funds={
+    '0056':{name:'元大高股息',price:46.25,frequency:4,exMonths:'1、4、7、10月',payMonths:'2、5、8、11月',months:[2,5,8,11],latest:[1.72,17.97],latestEx:'2026/10/22',latestPay:'2026/11/11',history:[[.866,25.98],[1,27],[1.35,34.96],[1.72,17.97]],historyNote:'2026年四次公告：1/22、4/23、7/21、10/22除息。',divSource:twse('0056'),priceSource:moneydj('0056')},
+    '00878':{name:'國泰永續高股息',price:28.2,frequency:4,exMonths:'2、5、8、11月',payMonths:'3、6、9、12月',months:[3,6,9,12],latest:[1.25,8],latestEx:'2026/11/17',latestPay:'2026/12/11',history:[[.42,37.93],[.66,35.6],[1.01,9.9],[1.25,8]],historyNote:'2026年四次公告：2/26、5/19、8/18、11/17除息。',divSource:twse('00878'),priceSource:moneydj('00878')},
+    '00919':{name:'群益台灣精選高息',price:27.13,frequency:4,exMonths:'3、6、9、12月',payMonths:'1、4、7、10月（12月除息通常隔年1月入帳）',months:[1,4,7,10],latest:[1.1,0],latestEx:'2026/09/16',latestPay:'2026/10/15',history:[[.54,100],[.78,0],[1,0],[1.1,0]],historyNote:'2026年入帳四期：2025/12除息0.54元、2026/3除息0.78元、6月1元、9月1.10元。12月待最終金額及組成，不先納入。',divSource:twse('00919'),priceSource:'https://www.capitalfund.com.tw/etf/product/detail/195/trend'},
+    '00713':{name:'元大台灣高息低波',price:59.2,frequency:4,exMonths:'3、6、9、12月',payMonths:'1、4、7、10月（12月除息通常隔年1月入帳）',months:[1,4,7,10],latest:[1.25,20],latestEx:'2026/09/21',latestPay:'2026/10/13',history:[[.78,100],[.78,20],[1,20],[1.25,20]],historyNote:'2026年入帳四期：2025/12除息0.78元、2026/3除息0.78元、6月1元、9月1.25元。12月組成待確認，不先納入。',divSource:'https://www.etfinfo.tw/etf/00713/dividend',priceSource:'https://goodinfo.tw/tw/ShowBuySaleChart.asp?STOCK_ID=00713'},
+    '00929':{name:'復華台灣科技優息',price:22.93,frequency:12,exMonths:'原則上每月',payMonths:'原則上每月，依各期公告；常在除息次月',months:[1,2,3,4,5,6,7,8,9,10,11,12],latest:[.38,0],latestEx:'2026/11/18',latestPay:'2026/12/14',history:null,historyNote:'12月新一期金額／組成仍待最終公告；先用11/18除息的0.38元與預估股利占比0%重複12次。這是情境假設，非全年已實配金額。',divSource:'https://www.etfinfo.tw/etf/00929/dividend',priceSource:'https://www.moneydj.com/etf/x/rank/rank0014.xdjhtm?earea=0&ecoin=0&emid=tw&eord=t800100&erank=vol&etab=0&etarget=0'}
+  };
+  Object.values(funds).forEach(f=>{f.priceDate='2026/12/09';f.checkedDate='2026/12/10';});
+  if(typeof module!=='undefined'&&module.exports)module.exports=funds;else root.ETF_PRESETS=funds;
+})(typeof globalThis!=='undefined'?globalThis:this);
+
+</script>
+<script>
+(function (root) {
+  'use strict';
+  const sum = a => a.reduce((x, y) => x + y, 0);
+  function incomeTax(n) {
+    const edges = [610000, 1380000, 2770000, 5190000, Infinity];
+    const rates = [.05, .12, .2, .3, .4];
+    let tax = 0, lower = 0;
+    for (let i = 0; i < edges.length; i++) {
+      tax += Math.max(0, Math.min(n, edges[i]) - lower) * rates[i];
+      lower = edges[i];
+      if (n <= lower) break;
+    }
+    return tax;
+  }
+  function dividendTax(c, dividend, method) {
+    if (method === 'separate') return dividend * .28;
+    const before = c.base + c.other;
+    const newCredit = Math.min(80000, (c.other + dividend) * .085);
+    const oldCredit = Math.min(80000, c.other * .085);
+    return incomeTax(before + dividend) - incomeTax(before) - (newCredit - oldCredit);
+  }
+  function premium(taxable, enabled) {
+    return enabled && taxable + 1e-8 >= 20000 ? Math.round(Math.min(taxable, 10000000) * .0211) : 0;
+  }
+  function evaluate(c, lots, method = c.method) {
+    const shares = lots * 1000;
+    const periods = c.periods || c.quarters.map((q,i)=>({...q,quarter:i}));
+    const gross = periods.map(q => shares * q.dividend);
+    const taxable = periods.map((q, i) => gross[i] * q.ratio);
+    const annualTaxable = sum(taxable);
+    const rawTax = dividendTax(c, annualTaxable, method);
+    const tax = Math.abs(rawTax) < 1e-7 ? 0 : rawTax;
+    // Negative incremental tax is reported separately; a future refund is not spendable at payout.
+    const reserve = Math.max(0, tax);
+    const health = taxable.map(t => premium(t, c.nhi));
+    const payments = gross.map((g, i) => {
+      const allocation = annualTaxable ? reserve * taxable[i] / annualTaxable : 0;
+      const cash = g - health[i] - (g > 0 ? c.remit : 0);
+      return { gross: g, taxable: taxable[i], health: health[i], taxReserve: allocation, cash, net: cash - allocation,quarter:periods[i].quarter,month:periods[i].month };
+    });
+    const rows = Array.from({length:4},(_,quarter)=>payments.filter(p=>p.quarter===quarter).reduce((a,p)=>{
+      for(const key of ['gross','taxable','health','taxReserve','cash','net'])a[key]+=p[key];
+      return a;
+    },{gross:0,taxable:0,health:0,taxReserve:0,cash:0,net:0}));
+    const annualNet = sum(rows.map(q => q.net));
+    const principal = shares * c.price;
+    const commission = Math.ceil(principal * c.fee / 100);
+    return { lots, shares, rows, payments, principal, commission, initial: principal + commission,
+      annualGross: sum(gross), annualTaxable, tax, reserve, annualHealth: sum(health), annualNet,
+      average: annualNet / 4, minimum: Math.min(...rows.map(q => q.net)) };
+  }
+  function solve(c, method = c.method) {
+    const periods=c.periods || c.quarters.map((q,i)=>({...q,quarter:i}));
+    if (c.goal === 'each' && [0,1,2,3].some(i=>!periods.some(p=>p.quarter===i&&p.dividend>0))) return null;
+    if (!periods.some(q => q.dividend > 0)) return null;
+    const MAX = 1000000;
+    const metric = n => { const r = evaluate(c, n, method); return c.goal === 'each' ? r.minimum : r.average; };
+    // The health-insurance threshold causes downward jumps. Search every segment,
+    // so a valid smaller position before a threshold is never skipped by binary search.
+    const starts = new Set([1, MAX + 1]);
+    if (c.nhi) periods.forEach(q => {
+      const perLot = q.dividend * 1000 * q.ratio;
+      if (perLot > 0) {
+        const n = Math.ceil((20000 - 1e-8) / perLot);
+        if (n > 1 && n <= MAX) starts.add(n);
+      }
+    });
+    const bounds = [...starts].sort((a, b) => a - b);
+    for (let i = 0; i < bounds.length - 1; i++) {
+      let lo = bounds[i], hi = bounds[i + 1] - 1;
+      if (metric(hi) + 1e-7 < c.target) continue;
+      while (lo < hi) {
+        const mid = Math.floor((lo + hi) / 2);
+        if (metric(mid) + 1e-7 >= c.target) hi = mid; else lo = mid + 1;
+      }
+      return evaluate(c, lo, method);
+    }
+    return null;
+  }
+  const api = { incomeTax, dividendTax, premium, evaluate, solve };
+  if (typeof module !== 'undefined' && module.exports) module.exports = api;
+  else root.DividendCalc = api;
+})(typeof globalThis !== 'undefined' ? globalThis : this);
+
+</script>
+<script>
+'use strict';
+(() => {
+  const $ = id => document.getElementById(id);
+  const funds=ETF_PRESETS;
+  let code='00878';
+  const fmt=n=>new Intl.NumberFormat('zh-TW',{maximumFractionDigits:0}).format(n);
+  const money=n=>`${fmt(n)} 元`;
+  const fund=()=>funds[code];
+  const labels=()=>fund().months.map((month,i)=>fund().frequency===12?`${month}月`:`第${i+1}季（${month}月入帳）`);
+  function renderInputs(which){
+    const f=fund(),values=which==='history'&&f.history?f.history:Array.from({length:f.frequency},()=>which==='stress'?[f.frequency===12?.2:.6,100]:f.latest);
+    $('quarter-inputs').classList.toggle('monthly',f.frequency===12);
+    $('quarter-inputs').innerHTML=values.map((q,i)=>`<div class="quarter-input"><h3>${labels()[i]}</h3><label for="d${i}">每股配息（元）</label><input id="d${i}" type="number" min="0" max="100" step="0.001" value="${q[0]}" required><label for="r${i}">股利所得占比（%）</label><input id="r${i}" type="number" min="0" max="100" step="0.01" value="${q[1]}" required></div>`).join('');
+    $('scenario-note').textContent=which==='history'?f.historyNote:which==='stress'?'壓力情境：每季合計每股0.60元，全部視為股利所得；僅作可調假設。':`以${f.latestEx}除息的每股${f.latest[0]}元、預估股利所得占比${f.latest[1]}%，重複${f.frequency}次推估一年，非未來配息預測。`;
+  }
+  function applyFund(next,which='latest'){
+    code=next;const f=fund();
+    $('etf-select').value=code;
+    $('quick-etfs').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.code===code)));
+    $('brand-code').textContent=code;
+    $('fund-name').textContent=`${code} ${f.name}`;
+    $('fund-frequency').textContent=f.frequency===12?'月配機制・一年12次假設':'季配機制・一年4次假設';
+    $('ex-months').textContent=f.exMonths;$('pay-months').textContent=f.payMonths;
+    $('reference-payment').textContent=`最近已確認組成：${f.latestEx}除息，${f.latestPay}發放；每股${f.latest[0]}元、股利所得${f.latest[1]}%。`;
+    $('price').value=f.price;
+    $('price-note').textContent=`${code}參考股價${f.price.toFixed(2)}元，資料日${f.priceDate}；非即時報價。手續費為可調假設，依券商實收。`;
+    $('fund-tax-label').textContent=`${code}新增年度所得稅`;
+    $('other-note').textContent=`排除本次${code}試算；用來計算跨級距與全戶8萬元抵減上限。`;
+    $('dividend-heading').textContent=f.frequency===12?'每月配息與所得組成':'四季配息與所得組成';
+    $('payment-note').textContent=f.frequency===12?'月配ETF逐月計算健保費與每次匯費，再按1～3、4～6、7～9、10～12月彙整為四季。':'各季按上方常見入帳月份安排一次給付。';
+    $('preset-history').disabled=!f.history;
+    $('preset-history').textContent=f.history?'2026入帳四期歷史參考':'歷史全年情境未提供';
+    if(which==='history'&&!f.history)which='latest';
+    $('preset').value=which;renderInputs(which);
+    $('fund-source').href=f.divSource;$('fund-source').textContent=`${code}配息與預估所得組成`;
+    $('price-source').href=f.priceSource;$('price-source').textContent=`${code}參考股價資料`;
+    document.title=`${code} ${f.name}｜稅後配息與本金試算`;
+    update();
+  }
+  function config(){
+    const f=fund();
+    return {price:+$('price').value,fee:+$('fee').value,target:+$('target').value,goal:$('goal').value,method:$('method').value,base:+$('base').value,other:+$('other').value,nhi:$('nhi').checked,remit:+$('remit').value,
+      periods:f.months.map((month,i)=>({dividend:+$('d'+i).value,ratio:+$('r'+i).value/100,month,quarter:Math.floor((month-1)/3)}))};
+  }
+  function valid(){
+    let ok=true;
+    document.querySelectorAll('input[type=number]').forEach(el=>{
+      const good=el.value.trim()!==''&&Number.isFinite(+el.value)&&el.checkValidity();
+      el.setAttribute('aria-invalid',String(!good));ok=ok&&good;
+    });return ok;
+  }
+  function error(msg){$('error').textContent=msg;$('error').hidden=false;$('result-content').hidden=true;}
+  function update(){
+    if(!valid()){error('請填入有效數字：目標與股價須大於0，股利占比須介於0～100%。修正標示的欄位後會自動重新試算。');return;}
+    const c=config(),r=DividendCalc.solve(c);
+    $('headline-target').textContent=new Intl.NumberFormat('zh-TW',{maximumFractionDigits:2}).format(c.target/10000);
+    $('goal-hint').textContent=c.goal==='average'?`全年稅後合計至少${fmt(c.target*4)}元；單季可能低於${fmt(c.target)}元。`:`四個曆季在預留年度所得稅後，各自至少${fmt(c.target)}元。`;
+    if(!r){error(c.goal==='each'&&[0,1,2,3].some(i=>!c.periods.some(p=>p.quarter===i&&p.dividend>0))?'至少一季配息總額為0，無法靠增加持股達標。請修改配息假設，或改用全年平均目標。':'目前假設無法在100萬張的試算範圍內達標，請調整目標或配息。');return;}
+    $('error').hidden=true;$('result-content').hidden=false;
+    $('result-goal').textContent=`${code}・${c.goal==='average'?'全年平均每季達標':'四季各自都達標'}`;
+    $('capital').textContent=(r.initial/10000).toLocaleString('zh-TW',{minimumFractionDigits:2,maximumFractionDigits:2});
+    $('capital-exact').textContent=`共 ${money(r.initial)}＝股票本金 ${money(r.principal)}＋買進手續費 ${money(r.commission)}`;
+    $('lots').textContent=`${fmt(r.lots)} 張`;$('average').textContent=money(r.average);$('minimum').textContent=money(r.minimum);
+    $('annual-gross').textContent=money(r.annualGross);$('annual-health').textContent=money(r.annualHealth);$('annual-tax').textContent=money(r.tax);
+    $('cash-rows').innerHTML=r.rows.map((q,i)=>`<tr><td>第${i+1}季</td><td>${fmt(q.gross)}</td><td>${fmt(q.health)}</td><td>${fmt(q.cash)}</td><td>${fmt(q.taxReserve)}</td><td>${fmt(q.net)}</td></tr>`).join('');
+    $('monthly-details').hidden=fund().frequency!==12;
+    $('monthly-rows').innerHTML=r.payments.map((p,i)=>`<tr><td>${labels()[i]}</td><td>${fmt(p.gross)}</td><td>${fmt(p.taxable)}</td><td>${fmt(p.health)}</td><td>${fmt(p.cash)}</td><td>${fmt(p.net)}</td></tr>`).join('');
+    const max=Math.max(c.target,...r.rows.map(q=>q.net),1)*1.15;
+    $('chart').innerHTML=r.rows.map((q,i)=>`<div class="bar-col"><div class="bar-value">${money(q.net)}</div><div class="bar-track" role="img" aria-label="第${i+1}季稅後${fmt(q.net)}元，目標${fmt(c.target)}元"><div class="bar-target" style="bottom:${c.target/max*100}%"></div><div class="bar-fill" style="height:${Math.max(0,q.net)/max*100}%"></div></div><div class="bar-caption">第${i+1}季</div></div>`).join('');
+    $('season-note').textContent=`虛線為每季目標 ${money(c.target)}。${c.goal==='average'&&r.minimum<c.target?'目前以全年平均達標，配息較少的季度需由其他季度結餘支應。':'在目前假設下，各季均達到目標；未來仍取決於實際配息。'}`;
+    $('refund-note').hidden=r.tax>=0;$('refund-note').textContent=`本模型估計加入${code}後，全年所得稅減少 ${money(-r.tax)}，可能增加退稅或減少應繳稅款；此金額未提前計入四季可用金額。`;
+    $('method-compare').innerHTML=['merged','separate'].map(method=>{
+      const result=method===c.method?r:DividendCalc.solve(c,method),title=method==='merged'?'合併計稅＋8.5%抵減':'股利分開計稅28%';
+      return `<div class="method-card ${method===c.method?'selected':''}"><div class="method-title">${title}${method===c.method?'<small>目前選擇</small>':''}</div>${result?`<strong>${(result.initial/10000).toLocaleString('zh-TW',{minimumFractionDigits:2,maximumFractionDigits:2})} 萬元</strong><p>${fmt(result.lots)}張・新增年稅額 ${money(result.tax)}</p>`:'<p>此情境無法達標</p>'}</div>`;
+    }).join('');
+  }
+  document.addEventListener('input',e=>{
+    const el=e.target;
+    if(el.id==='etf-select'){applyFund(el.value);return;}
+    if(el.id==='preset'){if(el.value!=='custom')renderInputs(el.value);update();return;}
+    if(/^d\d+$|^r\d+$/.test(el.id)){$('preset').value='custom';$('scenario-note').textContent='自訂情境：以下配息與股利占比以你輸入的數字為準。';}
+    if(el.matches('input,select'))update();
+  });
+  $('quick-etfs').addEventListener('click',e=>{const b=e.target.closest('button[data-code]');if(b)applyFund(b.dataset.code);});
+  $('settings').addEventListener('submit',e=>e.preventDefault());
+  $('reset-conditions').addEventListener('click',()=>{$('settings').reset();applyFund(code,code==='00878'?'history':'latest');});
+  $('print').addEventListener('click',()=>{document.querySelector('.rules').open=true;window.print();});
+  applyFund('00878','history');
+})();
+
+</script>
+</body></html>

@@ -1,0 +1,319 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#123f3b">
+<title>購車持有成本試算｜Car Cost</title>
+<style>
+:root{--bg:#f4f5f0;--paper:#fff;--ink:#1a302e;--muted:#62716e;--line:#dfe6e0;--green:#17665b;--deep:#123f3b;--mint:#d8eee3;--orange:#c36b3e;--red:#b83232;--radius:22px;font-family:Inter,"Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif;color:var(--ink);background:var(--bg);font-synthesis:none}
+*{box-sizing:border-box}body{margin:0}button,input,select{font:inherit}button,a,input,select{-webkit-tap-highlight-color:transparent}button{cursor:pointer}a{color:var(--green)}button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #b78947;outline-offset:4px}input:focus,select:focus{outline:none;border-color:var(--green);box-shadow:0 0 0 3px #17665b19}input[aria-invalid="true"]{border-color:var(--red);background:#fff6f5}button:disabled{cursor:default;opacity:.5}[hidden]{display:none!important}p,h1,h2,h3{margin:0}h2{font-size:19px;letter-spacing:-.02em}h3{font-size:16px}button{transition:background .15s,transform .15s}button:active{transform:translateY(1px)}
+.shell{max-width:1320px;margin:auto;padding:0 32px}.topbar{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:26px 0;border-bottom:1px solid var(--line)}.brand{display:flex;align-items:center;gap:10px;font-weight:750;font-size:16px;letter-spacing:.04em}.brandmark{display:grid;place-items:center;width:34px;height:34px;background:var(--deep);color:#e5f4dd;border-radius:10px;font-size:20px}.brand small{font-size:12px;color:var(--muted);font-weight:500;letter-spacing:.02em;margin-left:8px}.topnote{font-size:12px;color:var(--muted)}
+.intro{padding:37px 0 30px;display:flex;align-items:flex-end;justify-content:space-between;gap:20px}.eyebrow{font-size:11px;letter-spacing:.18em;color:var(--green);font-weight:750;margin-bottom:12px}.intro h1{font-size:clamp(27px,3vw,39px);letter-spacing:-.04em;line-height:1.35}.intro p{font-size:14px;color:var(--muted);line-height:1.8;margin-top:12px;max-width:650px}.tag{font-size:12px;border:1px solid #cbd9cf;border-radius:99px;padding:8px 12px;white-space:nowrap;background:#edf3ec;color:#46675d}.tag::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--green);margin-right:7px}
+.toolbar{display:flex;justify-content:space-between;gap:12px;align-items:center;margin-bottom:21px;flex-wrap:wrap}.toolbar .hint{font-size:12px;color:var(--muted)}.actions{display:flex;gap:8px;flex-wrap:wrap}.btn{border:1px solid #cbd6d0;border-radius:10px;padding:9px 13px;background:transparent;color:var(--ink);font-size:12px;font-weight:650;line-height:1.5}.btn:hover{background:#e8ede6}.btn.primary{background:var(--green);border-color:var(--green);color:white}.btn.primary:hover{background:#105549}.btn.ghost{border-color:transparent;color:var(--muted)}
+.workspace{display:grid;grid-template-columns:minmax(350px,.86fr) minmax(0,1.14fr);gap:25px;align-items:start}.input-stack,.result-stack{display:flex;flex-direction:column;gap:20px;min-width:0}.panel{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:25px}.sectionhead{display:flex;align-items:center;gap:11px;margin-bottom:22px}.step{font-size:11px;font-weight:800;color:var(--green);background:#edf4ee;width:30px;height:30px;border-radius:9px;display:grid;place-items:center;flex:none}.sectionhead p{font-size:12px;color:var(--muted);margin-top:4px;line-height:1.6}.fields{display:grid;grid-template-columns:1fr 1fr;gap:20px 15px}.field{min-width:0}.field.full{grid-column:1/-1}.field label,.field .field-label{display:block;font-size:13px;font-weight:650;margin-bottom:8px;line-height:1.5}.field small{display:block;font-size:11px;color:var(--muted);line-height:1.65;margin-top:6px}.inputwrap{position:relative}.inputwrap input{width:100%;border:1px solid #cedad2;background:#fcfdfb;border-radius:10px;min-height:45px;padding:10px 46px 10px 12px;color:var(--ink);font-size:16px;font-weight:550;font-variant-numeric:tabular-nums}.inputwrap.wideunit input{padding-right:70px}.inputwrap .unit{position:absolute;right:12px;top:50%;transform:translateY(-50%);pointer-events:none;color:var(--muted);font-size:12px}input:disabled{background:#eff2ef!important;color:#7d8983!important}input[type=number]{appearance:textfield;-moz-appearance:textfield}input::-webkit-inner-spin-button{appearance:none}select{background:#fcfdfb;border:1px solid #cedad2;min-height:45px;border-radius:10px;padding:9px 10px;width:100%;color:var(--ink);font-size:13px}.range-line{display:flex;align-items:center;gap:15px}.range-line .inputwrap{width:110px;flex:none}.range-line input[type=range]{width:100%;accent-color:var(--green);height:6px;cursor:ew-resize;box-shadow:none}.field-note{padding:13px 14px;background:#f1f6f0;border-radius:10px;font-size:12px;color:#4e695e;line-height:1.8;margin-top:18px}.divider{border:0;border-top:1px solid var(--line);margin:22px 0}.derived{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:16px;padding:13px 0 0;border-top:1px solid var(--line);font-size:12px;color:var(--muted)}.derived strong{font-size:20px;letter-spacing:-.025em;color:var(--green);font-variant-numeric:tabular-nums}.purchase-split{height:7px;border-radius:99px;background:#c5dbce;margin-top:12px;overflow:hidden}.purchase-split span{display:block;height:100%;background:var(--green);transition:width .2s}.switch-label{display:flex;align-items:center;justify-content:space-between;gap:12px;cursor:pointer;font-size:14px;font-weight:650}.switch-label input{width:19px;height:19px;accent-color:var(--green);cursor:pointer;margin:0}.optional-caption{font-size:12px;line-height:1.8;color:var(--muted);margin:9px 0 18px}.fuel-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}.fuel-result{font-size:12px;line-height:1.8;margin-top:17px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:15px}.fuel-result strong{color:var(--green);font-size:17px}.tiny-label{display:block;color:var(--muted);font-size:11px;margin-bottom:2px}
+.hero-result{border-radius:var(--radius);background:var(--deep);color:#f7fcf6;padding:29px 29px 25px;position:relative;overflow:hidden}.hero-top{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:13px;color:#c6e3d3}.period-pill{padding:5px 10px;border:1px solid #ffffff29;border-radius:99px;font-size:11px;white-space:nowrap}.total-number{font-size:clamp(34px,3.8vw,52px);font-weight:750;letter-spacing:-.055em;line-height:1.25;margin-top:17px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}.total-number .currency{font-size:17px;font-weight:500;letter-spacing:0;margin-right:7px;color:#bcdbcd}.hero-subtitle{font-size:12px;line-height:1.8;color:#c1d8cd;margin-top:11px}.hero-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;border-top:1px solid #ffffff23;margin-top:23px;padding-top:21px}.hero-metrics .label{font-size:11px;color:#c1d8cd;line-height:1.5}.hero-metrics strong{display:block;font-size:24px;font-weight:650;letter-spacing:-.04em;margin-top:7px;font-variant-numeric:tabular-nums}.hero-metrics .note{display:block;font-size:10px;color:#b0ccbe;line-height:1.6;margin-top:5px}.balance-note{border-radius:10px;margin-top:18px;padding:12px 13px;background:#fff9eb;border:1px solid #e7ddc0;font-size:12px;color:#6d5a30;line-height:1.8}.balance-note strong{font-weight:750}.panelheading{display:flex;justify-content:space-between;gap:12px;align-items:start;margin-bottom:19px}.panelheading p{font-size:12px;color:var(--muted);line-height:1.8;margin-top:5px}.subvalue{font-size:12px;white-space:nowrap;color:var(--green);font-weight:700;line-height:1.8}.costbar{display:flex;gap:3px;height:17px;margin-bottom:17px;border-radius:5px;overflow:hidden;background:#f2f4ef}.costbar span{min-width:0}.table-wrap{max-width:100%;overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:12px;font-variant-numeric:tabular-nums}th{font-weight:500;color:var(--muted);font-size:11px;text-align:left;padding:10px 5px;border-bottom:1px solid var(--line);line-height:1.6}td{padding:12px 5px;border-bottom:1px solid #edf0eb;line-height:1.6}td:first-child,th:first-child{padding-left:0}td:last-child,th:last-child{padding-right:0}.num{text-align:right;white-space:nowrap}.category{display:flex;align-items:center;gap:8px;white-space:nowrap}.swatch{width:8px;height:8px;border-radius:2px;flex:none}.share{color:var(--muted);width:16%}.total-row td{font-weight:750;border-bottom:0;padding-top:15px}.negative-row{color:var(--green)}.negative-row td{border-bottom:1px solid var(--line)}.detail-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px 22px}.detail-grid dt{font-size:11px;line-height:1.6;color:var(--muted);margin-bottom:5px}.detail-grid dd{margin:0;font-size:19px;font-weight:650;font-variant-numeric:tabular-nums;letter-spacing:-.025em}.detail-grid dd small{font-size:11px;color:var(--muted);font-weight:400}.mini-note{margin-top:18px;padding-top:15px;border-top:1px solid var(--line);font-size:11px;color:var(--muted);line-height:1.9}.errors{border:1px solid #e7a09c;background:#fff1f0;color:#9d2d2a;border-radius:16px;padding:20px;line-height:1.8;font-size:13px}.errors ul{margin:8px 0 0;padding-left:20px}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.wide-panel{margin-top:25px}.cash-table{min-width:780px}.cash-table td,.cash-table th{padding:13px 9px}.cash-table td:first-child,.cash-table th:first-child{padding-left:0}.cash-table tbody tr:last-child{background:#f1f7ef}.cash-table tfoot td{font-weight:750;border-top:1px solid var(--line);border-bottom:0}.year-marker{color:var(--green);font-size:10px;display:block;font-weight:500}.annual-note{font-size:12px;color:var(--muted);line-height:1.9;margin-top:15px}.foot-grid{display:grid;grid-template-columns:1fr 1fr;gap:32px;margin-top:25px;padding:27px 3px 7px}.foot-grid h3{font-size:14px;margin-bottom:13px}.foot-grid p,.foot-grid li{font-size:12px;line-height:1.95;color:var(--muted)}.foot-grid p+p{margin-top:9px}.foot-grid ul{padding-left:17px;margin:0}.formula{font-size:12px;line-height:1.9;color:#385a4d;background:#e8efe6;padding:13px 15px;border-radius:11px;margin-bottom:12px}.footer{display:flex;justify-content:space-between;gap:12px;border-top:1px solid var(--line);padding:20px 0 27px;margin-top:27px;color:var(--muted);font-size:11px;line-height:1.8}.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);max-width:calc(100vw - 40px);padding:12px 18px;border-radius:12px;background:#163c35;color:white;box-shadow:0 5px 25px #163c3533;z-index:50;font-size:13px;line-height:1.7}.notice{margin-bottom:18px;color:#9c4c22;background:#fff1e4;border:1px solid #e8c9ab;border-radius:10px;padding:12px;font-size:12px;line-height:1.8}
+@media(min-width:1050px){.result-stack{position:sticky;top:20px}}
+@media(max-width:1050px){.shell{padding:0 22px}.workspace{gap:18px;grid-template-columns:minmax(315px,.92fr) minmax(0,1.08fr)}.panel{padding:21px}.hero-result{padding:24px 22px}.hero-metrics{gap:10px}.hero-metrics strong{font-size:21px}.hero-metrics .note{font-size:10px}.total-number{font-size:39px}}
+@media(max-width:800px){.workspace{grid-template-columns:1fr}.intro{padding:28px 0 24px}.intro .tag{display:none}.input-stack{display:grid;grid-template-columns:1fr 1fr;align-items:start;gap:16px}.input-stack .panel:first-child{grid-column:1/-1}.input-stack .panel:nth-child(4){grid-column:1/-1}.input-stack .panel:nth-child(2) .fields,.input-stack .panel:nth-child(3) .fields{grid-template-columns:1fr}.result-stack{margin-top:4px}.total-number{font-size:48px}.hero-metrics strong{font-size:25px}.hero-metrics .note{font-size:11px}.hero-result{padding:26px}.foot-grid{gap:22px}.topnote{display:none}.toolbar .hint{width:100%}}
+@media(max-width:520px){.shell{padding:0 16px}.topbar{padding:19px 0}.brand small{display:none}.intro h1{font-size:29px}.intro p{font-size:13px}.panel{padding:21px 18px;border-radius:18px}.input-stack{display:flex}.fields{gap:18px 13px}.input-stack .panel:nth-child(2) .fields,.input-stack .panel:nth-child(3) .fields{grid-template-columns:1fr 1fr}.btn{padding:9px 10px;font-size:11px}.actions{gap:6px}.hero-result{padding:24px 21px}.total-number{font-size:42px}.hero-metrics{gap:11px;grid-template-columns:repeat(2,minmax(0,1fr))}.hero-metrics>div:last-child{grid-column:1/-1;border-top:1px solid #ffffff20;padding-top:13px;display:grid;grid-template-columns:1fr 1fr;align-items:center}.hero-metrics>div:last-child strong{margin-top:0;text-align:right}.hero-metrics>div:last-child .note{grid-column:1/-1}.detail-grid{gap:18px}.detail-grid dd{font-size:18px}.foot-grid{grid-template-columns:1fr;gap:24px}.footer{display:block}.footer span{display:block}.panelheading{flex-wrap:wrap}.subvalue{font-size:11px}.range-line .inputwrap{width:92px}.cash-table{min-width:740px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+@media print{body{background:white;font-size:11px;color:#111}.shell{max-width:none;padding:0}.topbar{padding:10px 0}.intro{padding:17px 0}.intro h1{font-size:26px}.intro p{font-size:11px}.toolbar,.footer,.toast,.tag,.range-line input[type=range]{display:none!important}.workspace{display:block}.input-stack{display:grid;grid-template-columns:1fr 1fr;gap:12px}.input-stack .panel:first-child,.input-stack .panel:nth-child(4){grid-column:auto}.panel{padding:14px;border-radius:12px;break-inside:avoid}.sectionhead{margin-bottom:12px}.fields{gap:10px}.field label{font-size:11px;margin-bottom:4px}.inputwrap input,select{min-height:32px;font-size:12px;padding-top:5px;padding-bottom:5px}.field small{font-size:9px}.hero-result{background:#edf4ee;color:#123f3b;border:1px solid #cad8cc;margin-top:16px;padding:20px;break-inside:avoid}.hero-top,.hero-subtitle,.hero-metrics .label,.hero-metrics .note{color:#38584a}.hero-metrics{border-color:#cad8cc}.total-number .currency{color:#38584a}.result-stack{position:static;display:block}.result-stack>.panel{margin-top:14px}.hero-metrics{grid-template-columns:repeat(3,1fr)}.hero-metrics>div:last-child{display:block;grid-column:auto;border:0;padding:0}.hero-metrics>div:last-child strong{text-align:left;margin-top:7px}.table-wrap{overflow:visible}.cash-table{min-width:0;font-size:9px}.cash-table td,.cash-table th{padding:7px 3px}.wide-panel{break-inside:auto}.foot-grid{margin-top:15px;gap:22px}.costbar,.swatch{-webkit-print-color-adjust:exact;print-color-adjust:exact}.balance-note{font-size:10px}.foot-grid p,.foot-grid li,.formula{font-size:10px}}
+</style>
+</head>
+<body>
+<div class="shell">
+  <header class="topbar">
+    <div class="brand"><span class="brandmark" aria-hidden="true">C</span> CAR COST <small>購車持有成本試算</small></div>
+    <div class="topnote">一輛車・完整持有預算</div>
+  </header>
+  <section class="intro">
+    <div><div class="eyebrow">THE REAL COST OF OWNERSHIP</div><h1>成為車主，<br>每個月要花多少？</h1><p>從購車、車貸到停車與油錢，把每一筆用車支出放在一起。<br>調整左側數值，即時查看持有成本與逐年支出。</p></div>
+    <span class="tag">單檔離線使用・無須登入</span>
+  </section>
+  <div class="toolbar">
+    <p class="hint">金額單位：新臺幣（元）　｜　預設值僅為操作範例，請改成自己的報價。</p>
+    <div class="actions"><button class="btn ghost" id="reset" type="button">重設範例</button><button class="btn" id="print" type="button">列印 / PDF</button><button class="btn primary" id="download" type="button">下載目前試算 HTML</button></div>
+  </div>
+  <noscript><p class="notice">請使用支援 JavaScript 的瀏覽器開啟此檔，才能進行即時試算。</p></noscript>
+  <div class="workspace">
+    <form id="cost-form" class="input-stack" novalidate>
+      <section class="panel" aria-labelledby="purchase-title">
+        <div class="sectionhead"><span class="step">01</span><div><h2 id="purchase-title">購車與貸款</h2><p>車價包含頭期款與貸款本金。</p></div></div>
+        <div class="fields">
+          <div class="field full"><label for="holdingYears">持有年數</label><div class="range-line"><input id="yearsRange" type="range" min="1" max="30" step="1" value="5" aria-label="持有年數滑桿"><div class="inputwrap"><input id="holdingYears" type="number" min="1" max="40" step="1" value="5" inputmode="numeric"><span class="unit">年</span></div></div><small>可輸入 1～40 年；滑桿快速調整 1～30 年。</small></div>
+          <div class="field"><label for="carPrice">車子總價</label><div class="inputwrap"><input id="carPrice" type="number" min="0" max="100000000" step="10000" value="900000" inputmode="numeric"><span class="unit">元</span></div><small>填入實際成交價。</small></div>
+          <div class="field"><label for="downPayment">頭期款</label><div class="inputwrap"><input id="downPayment" type="number" min="0" max="100000000" step="10000" value="300000" inputmode="numeric"><span class="unit">元</span></div><small>全額現金購車時，填入車子總價。</small></div>
+          <div class="field"><label for="loanMonths">車貸期數</label><div class="inputwrap"><input id="loanMonths" type="number" min="1" max="240" step="1" value="60" inputmode="numeric"><span class="unit">期</span></div><small>每月一期；60 期即 5 年。</small></div>
+          <div class="field"><label for="loanRate">車貸年利率</label><div class="inputwrap"><input id="loanRate" type="number" min="0" max="40" step="0.1" value="3" inputmode="decimal"><span class="unit">%</span></div><small>以剩餘本金計息的年利率。</small></div>
+          <div class="field full"><label for="purchaseFees">一次性購車費用（選填）</label><div class="inputwrap"><input id="purchaseFees" type="number" min="0" max="100000000" step="1000" value="0" inputmode="numeric"><span class="unit">元</span></div><small>例如領牌、貸款手續費、配件；車價已含的項目勿重複填。</small></div>
+        </div>
+        <div class="derived"><span>自動計算的貸款本金</span><strong id="principalPreview">600,000 元</strong></div><div class="purchase-split" aria-hidden="true"><span id="purchaseSplit" style="width:33.33%"></span></div>
+        <p class="field-note">車貸採「本息平均攤還」。頭期款＋貸款本金＝車子總價；總成本只另外加計利息，避免車價重複計算。</p>
+      </section>
+      <section class="panel" aria-labelledby="fixed-title">
+        <div class="sectionhead"><span class="step">02</span><div><h2 id="fixed-title">固定用車支出</h2><p>輸入每年、每月需要支付的費用。</p></div></div>
+        <div class="fields">
+          <div class="field"><label for="annualInsurance">車險年繳</label><div class="inputwrap"><input id="annualInsurance" type="number" min="0" max="10000000" step="1000" value="30000" inputmode="numeric"><span class="unit">元/年</span></div><small>強制險、任意險、車體險等合計。</small></div>
+          <div class="field"><label for="annualTax">牌照稅＋燃料費</label><div class="inputwrap"><input id="annualTax" type="number" min="0" max="10000000" step="1000" value="12000" inputmode="numeric"><span class="unit">元/年</span></div><small>依自己的車型、帳單填寫年繳合計。</small></div>
+          <div class="field"><label for="monthlyParking">固定停車位</label><div class="inputwrap"><input id="monthlyParking" type="number" min="0" max="1000000" step="100" value="3000" inputmode="numeric"><span class="unit">元/月</span></div><small>自有免費車位可填 0。</small></div>
+          <div class="field"><label for="annualMaintenance">每年保養</label><div class="inputwrap"><input id="annualMaintenance" type="number" min="0" max="10000000" step="1000" value="8000" inputmode="numeric"><span class="unit">元/年</span></div><small>可把輪胎、電瓶等換算成年平均。</small></div>
+          <div class="field"><label for="monthlyMisc">每月不定期花費</label><div class="inputwrap"><input id="monthlyMisc" type="number" min="0" max="1000000" step="100" value="1500" inputmode="numeric"><span class="unit">元/月</span></div><small>過路費、路邊停車、洗車等月平均。</small></div>
+          <div class="field"><label for="annualOther">每年其他支出（選填）</label><div class="inputwrap"><input id="annualOther" type="number" min="0" max="10000000" step="1000" value="0" inputmode="numeric"><span class="unit">元/年</span></div><small>驗車、維修預備金等，避免重複填入。</small></div>
+        </div>
+      </section>
+      <section class="panel" aria-labelledby="fuel-title">
+        <div class="sectionhead"><span class="step">03</span><div><h2 id="fuel-title">里程與油錢</h2><p>由年里程、實際油耗與油價換算。</p></div></div>
+        <div class="fields">
+          <div class="field"><label for="annualKm">一年行駛里程</label><div class="inputwrap"><input id="annualKm" type="number" min="0" max="1000000" step="1000" value="8000" inputmode="numeric"><span class="unit">km/年</span></div></div>
+          <div class="field"><label for="fuelPrice">每公升油價</label><div class="inputwrap"><input id="fuelPrice" type="number" min="0" max="1000" step="0.1" value="32" inputmode="decimal"><span class="unit">元/L</span></div></div>
+          <div class="field full"><label for="fuelEfficiency">平均油耗</label><div class="fuel-row"><div class="inputwrap wideunit"><input id="fuelEfficiency" type="number" min="0.01" max="1000" step="0.1" value="14" inputmode="decimal"><span class="unit" id="efficiencyUnit">km/L</span></div><select id="fuelUnit" aria-label="油耗計算單位"><option value="kmL">每公升公里數 km/L</option><option value="L100">百公里油耗 L/100km</option></select></div><small>建議填入實際平均油耗；切換單位時會自動換算數值。</small></div>
+        </div>
+        <div class="fuel-result"><div><span class="tiny-label">每年用油量</span><strong id="litresPreview">571.4 L</strong></div><div><span class="tiny-label">每年油錢</span><strong id="fuelPreview">18,286 元</strong></div><div><span class="tiny-label">每月油錢</span><strong id="monthlyFuelPreview">1,524 元</strong></div></div>
+        <p class="field-note">這裡的油錢依行駛里程計算，與上方年繳的「燃料費」為不同支出。</p>
+      </section>
+      <section class="panel" aria-labelledby="resale-title">
+        <div class="sectionhead"><span class="step">04</span><div><h2 id="resale-title">期末二手售價</h2><p>選填，用於估算售車後的淨成本。</p></div></div>
+        <label class="switch-label" for="includeResale"><span>從總成本扣除期末售價</span><input id="includeResale" type="checkbox"></label>
+        <p class="optional-caption">關閉時以完整購車支出估算；開啟時扣除預計售車收入。</p>
+        <div class="field"><label for="resaleValue">持有期末預估二手售價</label><div class="inputwrap"><input id="resaleValue" type="number" min="0" max="100000000" step="10000" value="350000" inputmode="numeric" disabled><span class="unit">元</span></div><small>填入車輛售價，剩餘車貸由工具另計；不要先扣掉貸款。</small></div>
+      </section>
+    </form>
+    <div>
+      <div class="errors" id="errorBox" role="alert" hidden><strong>請先調整以下數值</strong><ul id="errorList"></ul></div>
+      <div class="result-stack" id="results">
+        <section class="hero-result" aria-labelledby="total-title">
+          <div class="hero-top"><span id="total-title">總持有成本</span><span class="period-pill" id="periodLabel">持有 5 年</span></div>
+          <div class="total-number"><span class="currency">NT$</span><span id="totalCost">—</span></div>
+          <p class="hero-subtitle" id="totalCaption">車價＋持有期間利息＋用車支出；以期末結清車貸計。</p>
+          <div class="hero-metrics"><div><div class="label">平均每月持有成本</div><strong id="monthlyCost">—</strong><span class="note">總成本 ÷ 持有月數</span></div><div><div class="label">平均每公里成本</div><strong id="perKmCost">—</strong><span class="note" id="mileageCaption">包含購車、貸款與用車支出</span></div><div><div class="label">每月用車預算</div><strong id="monthlyOperating">—</strong><span class="note">年繳費用攤提；另加車貸月付</span></div></div>
+        </section>
+        <section class="panel" aria-labelledby="funding-title">
+          <div class="panelheading"><div><h2 id="funding-title">車貸與現金需求</h2><p>平均持有成本與每月實際繳款，分開掌握。</p></div></div>
+          <dl class="detail-grid">
+            <div><dt>車貸每月應繳</dt><dd><span id="monthlyPayment">—</span> <small>元 / 月</small></dd></div>
+            <div><dt>貸款期間每月預算</dt><dd><span id="monthlyBudget">—</span> <small>元 / 月</small></dd></div>
+            <div><dt>交車時自備款＋一次費用</dt><dd><span id="upfrontCash">—</span> <small>元</small></dd></div>
+            <div><dt>持有期間現金支出</dt><dd><span id="cashPaid">—</span> <small>元</small></dd></div>
+            <div><dt>持有期間車貸利息</dt><dd><span id="heldInterest">—</span> <small>元</small></dd></div>
+            <div><dt>全部貸款期數的利息</dt><dd><span id="fullInterest">—</span> <small>元</small></dd></div>
+          </dl>
+          <div class="balance-note" id="balanceNote" hidden></div>
+          <p class="mini-note">「每月預算」將年繳支出平均分攤，實際帳單月份可能不同。「期間現金支出」包含頭期款、已繳本息、一次費用與用車支出，未含期末結清及售車收入。</p>
+        </section>
+        <section class="panel" aria-labelledby="breakdown-title">
+          <div class="panelheading"><div><h2 id="breakdown-title">每一筆錢花在哪裡</h2><p id="breakdownCaption">整段持有期間的費用分布</p></div><span class="subvalue" id="grossLabel">—</span></div>
+          <div class="costbar" id="costBar" role="img" aria-label="費用占比"></div>
+          <div class="table-wrap"><table aria-label="持有期間費用明細"><thead><tr><th scope="col">支出項目</th><th scope="col" class="num">期間合計（元）</th><th scope="col" class="num share">占支出</th></tr></thead><tbody id="breakdownRows"></tbody><tfoot id="breakdownFoot"></tfoot></table></div>
+        </section>
+      </div>
+    </div>
+  </div>
+  <section class="panel wide-panel" id="annualPanel" aria-labelledby="annual-title">
+    <div class="panelheading"><div><h2 id="annual-title">逐年支出明細</h2><p>看清頭期款、每年繳款，以及貸款繳完後的差異。</p></div><button type="button" class="btn" id="exportCsv">匯出年度 CSV</button></div>
+    <div class="table-wrap" tabindex="0" aria-label="逐年支出表，可左右捲動"><table class="cash-table"><thead><tr><th scope="col">年度</th><th scope="col" class="num">頭期款／<br>一次費用</th><th scope="col" class="num">車貸本息</th><th scope="col" class="num">用車支出</th><th scope="col" class="num">期末結清／<br>售車抵減</th><th scope="col" class="num">當年淨支出</th><th scope="col" class="num">累計淨支出</th></tr></thead><tbody id="annualRows"></tbody><tfoot id="annualFoot"></tfoot></table></div>
+    <p class="annual-note" id="annualNote">所有數值皆為元。最後一年納入剩餘貸款結清假設；啟用二手售價時，同時扣除售車收入。</p>
+  </section>
+  <section class="foot-grid" aria-label="計算方式與使用說明">
+    <div><h3>如何計算總成本？</h3><div class="formula">車子總價＋一次性購車費用＋持有期間車貸利息<br>＋持有期間用車支出－期末二手售價（選填）</div><p>車價已包含頭期款與貸款本金，因此不會再把整筆貸款重複加入總成本。如果持有期短於貸款期，總成本假設期末結清剩餘本金；尚未發生的貸款利息不計入。</p><p>油錢＝年里程 ÷ 每公升公里數 × 每公升油價。若用百公里油耗，則為年里程 × 百公里耗油量 ÷ 100 × 油價。</p></div>
+    <div><h3>填寫時的小提醒</h3><ul><li>預設金額只是範例，並非特定車款報價、保險或稅費標準。</li><li>每年費用、年里程與油價假設固定；可將預期變動換算成年平均填入。</li><li>本工具不另外加上折舊；扣除期末售價後，車價減售價即反映車輛價值減少。</li><li>不計貸款提前清償違約金、尾款型或特殊貸款、資金機會成本；相關費用可自行加入。</li><li>金額顯示四捨五入至元，合計以未四捨五入的數值計算，可能出現少量尾差。</li></ul></div>
+  </section>
+  <footer class="footer"><span id="saveStatus">設定僅保留在本機瀏覽器，不會上傳。</span><span>下載目前試算 HTML，可保留數值並離線重新開啟。</span></footer>
+</div>
+<div id="toast" class="toast" role="status" hidden></div>
+<div class="sr-only" id="resultAnnouncement" aria-live="polite" aria-atomic="true"></div>
+<script id="saved-scenario" type="application/json">null</script>
+<script>
+"use strict";
+(function(){
+  const DEFAULTS={holdingYears:5,carPrice:900000,downPayment:300000,loanMonths:60,loanRate:3,purchaseFees:0,annualInsurance:30000,annualTax:12000,monthlyParking:3000,annualMaintenance:8000,monthlyMisc:1500,annualOther:0,annualKm:8000,fuelPrice:32,fuelEfficiency:14,fuelUnit:"kmL",includeResale:false,resaleValue:350000};
+  const RULES={holdingYears:["持有年數",1,40,true],carPrice:["車子總價",0,100000000],downPayment:["頭期款",0,100000000],loanMonths:["車貸期數",1,240,true],loanRate:["車貸年利率",0,40],purchaseFees:["一次性購車費用",0,100000000],annualInsurance:["車險年繳",0,10000000],annualTax:["牌照稅＋燃料費",0,10000000],monthlyParking:["固定停車位",0,1000000],annualMaintenance:["每年保養",0,10000000],monthlyMisc:["每月不定期花費",0,1000000],annualOther:["每年其他支出",0,10000000],annualKm:["一年行駛里程",0,1000000],fuelPrice:["每公升油價",0,1000],fuelEfficiency:["平均油耗",0.01,1000],resaleValue:["期末二手售價",0,100000000]};
+  const STORAGE_KEY="car-cost-calculator-v1";
+  const $=id=>document.getElementById(id);
+  const money=n=>new Intl.NumberFormat("zh-TW",{maximumFractionDigits:0}).format(Math.abs(n)<0.5?0:n);
+  const decimal=(n,digits=1)=>new Intl.NumberFormat("zh-TW",{minimumFractionDigits:0,maximumFractionDigits:digits}).format(n);
+  let lastResult=null, toastTimer=null,announceTimer=null,saveTimer=null,previousFuelUnit="kmL";
+
+  function validate(s){
+    const errors=[];const noLoan=Number.isFinite(s.carPrice)&&Number.isFinite(s.downPayment)&&s.carPrice===s.downPayment;
+    for(const [key,[label,min,max,integer]] of Object.entries(RULES)){
+      if((noLoan&&(key==="loanMonths"||key==="loanRate"))||(!s.includeResale&&key==="resaleValue"))continue;
+      const n=s[key];
+      if(typeof n!=="number"||!Number.isFinite(n)||n<min||n>max||(integer&&!Number.isInteger(n)))errors.push({key,message:`${label}請填入 ${money(min)}～${money(max)}${integer?" 的整數":" 之間的數值"}。`});
+    }
+    if(Number.isFinite(s.downPayment)&&Number.isFinite(s.carPrice)&&s.downPayment>s.carPrice)errors.push({key:"downPayment",message:"頭期款不能超過車子總價。"});
+    if(s.fuelUnit!=="kmL"&&s.fuelUnit!=="L100")errors.push({key:"fuelUnit",message:"請選擇有效的油耗單位。"});
+    return errors;
+  }
+
+  function amortize(principal,annualRate,term){
+    if(principal<=0)return {payment:0,schedule:[],interest:0};
+    const r=annualRate/1200;
+    const payment=r===0?principal/term:principal*r/(-Math.expm1(-term*Math.log1p(r)));
+    const schedule=[];let balance=principal,totalInterest=0;
+    for(let month=1;month<=term;month++){
+      const interest=balance*r;
+      const paid=month===term?balance+interest:Math.min(payment,balance+interest);
+      const paidPrincipal=paid-interest;
+      balance=Math.max(0,balance-paidPrincipal);
+      if(month===term)balance=0;
+      schedule.push({month,payment:paid,principal:paidPrincipal,interest,balance});
+      totalInterest+=interest;
+    }
+    return {payment,schedule,interest:totalInterest};
+  }
+
+  function calculate(s){
+    const errors=validate(s);if(errors.length)return {errors};
+    const years=s.holdingYears,months=years*12,principal=s.carPrice-s.downPayment;
+    const loan=amortize(principal,s.loanRate,s.loanMonths);
+    const held=loan.schedule.slice(0,months);
+    const loanPaid=held.reduce((a,x)=>a+x.payment,0);
+    const heldInterest=held.reduce((a,x)=>a+x.interest,0);
+    const balance=held.length?held[held.length-1].balance:principal;
+    const litres=s.fuelUnit==="kmL"?s.annualKm/s.fuelEfficiency:s.annualKm*s.fuelEfficiency/100;
+    const fuel=litres*s.fuelPrice;
+    const annualOperating=s.annualInsurance+s.annualTax+s.monthlyParking*12+s.annualMaintenance+s.monthlyMisc*12+s.annualOther+fuel;
+    const operating=annualOperating*years,upfront=s.downPayment+s.purchaseFees;
+    const cashPaid=upfront+loanPaid+operating;
+    const gross=s.carPrice+s.purchaseFees+heldInterest+operating;
+    const sale=s.includeResale?s.resaleValue:0,total=gross-sale;
+    const categories=[
+      {name:"車子總價",value:s.carPrice,color:"#1c5f54"},
+      {name:"持有期間車貸利息",value:heldInterest,color:"#548773"},
+      {name:"一次性購車費用",value:s.purchaseFees,color:"#899a6a"},
+      {name:"車險",value:s.annualInsurance*years,color:"#798db4"},
+      {name:"牌照稅＋燃料費",value:s.annualTax*years,color:"#9aa9c8"},
+      {name:"固定停車位",value:s.monthlyParking*12*years,color:"#c58c52"},
+      {name:"油錢",value:fuel*years,color:"#d2b376"},
+      {name:"保養",value:s.annualMaintenance*years,color:"#bc8279"},
+      {name:"不定期花費",value:s.monthlyMisc*12*years,color:"#9283a0"},
+      {name:"其他年繳支出",value:s.annualOther*years,color:"#9a9f97"}
+    ];
+    const annual=[];let cumulative=0;
+    for(let year=1;year<=years;year++){
+      const payments=held.slice((year-1)*12,year*12).reduce((a,x)=>a+x.payment,0);
+      const initial=year===1?upfront:0;
+      const terminal=year===years?balance-sale:0;
+      const sum=initial+payments+annualOperating+terminal;cumulative+=sum;
+      annual.push({year,initial,loan:payments,operating:annualOperating,terminal,total:sum,cumulative});
+    }
+    return {errors:[],s:{...s},years,months,principal,loan,loanPaid,heldInterest,balance,litres,fuel,annualOperating,operating,upfront,cashPaid,gross,sale,total,categories,annual,monthlyCost:total/months,monthlyOperating:annualOperating/12,perKm:s.annualKm>0?total/(s.annualKm*years):null};
+  }
+
+  function getSettings(){
+    const s={};for(const key of Object.keys(DEFAULTS)){
+      const el=$(key);s[key]=el.type==="checkbox"?el.checked:el.type==="number"?(el.value.trim()===""?NaN:Number(el.value)):el.value;
+    }return s;
+  }
+  function setSettings(s){
+    for(const [key,fallback] of Object.entries(DEFAULTS)){
+      const el=$(key),v=Object.prototype.hasOwnProperty.call(s,key)?s[key]:fallback;
+      if(el.type==="checkbox")el.checked=v===true;else el.value=v;
+    }
+    previousFuelUnit=$("fuelUnit").value;
+  }
+  function displayErrors(errors){
+    for(const key of Object.keys(DEFAULTS))$(key).removeAttribute("aria-invalid");
+    const list=$("errorList");list.replaceChildren();
+    errors.forEach(error=>{const li=document.createElement("li"),link=document.createElement("a");link.href="#"+error.key;link.textContent=error.message;link.addEventListener("click",e=>{e.preventDefault();$(error.key).focus();});li.append(link);list.append(li);$(error.key).setAttribute("aria-invalid","true");});
+    $("errorBox").hidden=errors.length===0;$("results").hidden=errors.length>0;$("annualPanel").hidden=errors.length>0;
+    $("download").disabled=errors.length>0;$("exportCsv").disabled=errors.length>0;$("print").disabled=errors.length>0;
+  }
+  function render(r){
+    const s=r.s;
+    $("principalPreview").textContent=money(r.principal)+" 元";
+    $("purchaseSplit").style.width=(s.carPrice>0?s.downPayment/s.carPrice*100:0)+"%";
+    $("litresPreview").textContent=decimal(r.litres)+" L";
+    $("fuelPreview").textContent=money(r.fuel)+" 元";
+    $("monthlyFuelPreview").textContent=money(r.fuel/12)+" 元";
+    $("periodLabel").textContent="持有 "+r.years+" 年";
+    $("totalCost").textContent=money(r.total);
+    $("total-title").textContent=s.includeResale?"售車後淨持有成本":"總持有成本";
+    $("totalCaption").textContent=s.includeResale?"已扣除期末售價 "+money(r.sale)+" 元；以期末結清車貸計。":"車價＋一次費用＋持有期間利息＋用車支出；以期末結清車貸計。";
+    $("monthlyCost").textContent=money(r.monthlyCost)+" 元";
+    $("perKmCost").textContent=r.perKm===null?"—":decimal(r.perKm,2)+" 元";
+    $("mileageCaption").textContent=r.perKm===null?"年里程為 0，無法換算每公里":"總里程 "+money(s.annualKm*r.years)+" km；含購車成本";
+    $("monthlyOperating").textContent=money(r.monthlyOperating)+" 元";
+    $("monthlyPayment").textContent=money(r.loan.payment);
+    $("monthlyBudget").textContent=money(r.monthlyOperating+r.loan.payment);
+    $("upfrontCash").textContent=money(r.upfront);
+    $("cashPaid").textContent=money(r.cashPaid);
+    $("heldInterest").textContent=money(r.heldInterest);
+    $("fullInterest").textContent=money(r.loan.interest);
+    $("balanceNote").hidden=r.balance<0.005;
+    $("balanceNote").textContent="持有 "+r.years+" 年後仍有車貸本金 "+money(r.balance)+" 元。總持有成本與最後一年明細已納入這筆期末結清金額，未加計未來利息。";
+    $("breakdownCaption").textContent=r.years+" 年合計；占比以未扣除售價的支出計算。";
+    $("grossLabel").textContent="支出合計 "+money(r.gross)+" 元";
+    $("costBar").replaceChildren();
+    r.categories.filter(c=>c.value>0).forEach(c=>{const bar=document.createElement("span");bar.style.width=(r.gross?c.value/r.gross*100:0)+"%";bar.style.background=c.color;bar.title=c.name+"："+money(c.value)+" 元";$("costBar").append(bar);});
+    $("costBar").setAttribute("aria-label",r.gross>0?r.categories.filter(c=>c.value>0).map(c=>c.name+" "+decimal(c.value/r.gross*100)+"% ").join("，"):"目前所有支出皆為零");
+    const rows=$("breakdownRows");rows.replaceChildren();
+    r.categories.forEach(c=>{const tr=document.createElement("tr"),td=document.createElement("td"),name=document.createElement("span"),swatch=document.createElement("span");name.className="category";swatch.className="swatch";swatch.style.background=c.color;swatch.setAttribute("aria-hidden","true");name.append(swatch,document.createTextNode(c.name));td.append(name);tr.append(td);appendNumber(tr,c.value);const share=document.createElement("td");share.className="num share";share.textContent=(r.gross>0?decimal(c.value/r.gross*100):"0")+"%";tr.append(share);rows.append(tr);});
+    const foot=$("breakdownFoot");foot.replaceChildren();
+    if(s.includeResale){const tr=document.createElement("tr");tr.className="negative-row";const td=document.createElement("td");td.textContent="減：期末二手售價";tr.append(td);appendNumber(tr,-r.sale);const dash=document.createElement("td");dash.className="num share";dash.textContent="—";tr.append(dash);foot.append(tr);}
+    const totalRow=document.createElement("tr");totalRow.className="total-row";const label=document.createElement("td");label.textContent=s.includeResale?"淨持有成本":"總持有成本";totalRow.append(label);appendNumber(totalRow,r.total);totalRow.append(document.createElement("td"));foot.append(totalRow);
+    const annualBody=$("annualRows");annualBody.replaceChildren();
+    r.annual.forEach(row=>{const tr=document.createElement("tr"),year=document.createElement("td");year.textContent="第 "+row.year+" 年";if(r.principal>0&&s.loanMonths>(row.year-1)*12&&s.loanMonths<=row.year*12){const mark=document.createElement("span");mark.className="year-marker";mark.textContent="本年車貸繳清";year.append(mark);}tr.append(year);[row.initial,row.loan,row.operating,row.terminal,row.total,row.cumulative].forEach(v=>appendNumber(tr,v));annualBody.append(tr);});
+    const annualFoot=$("annualFoot");annualFoot.replaceChildren();const tr=document.createElement("tr"),label2=document.createElement("td");label2.textContent="合計";tr.append(label2);[r.upfront,r.loanPaid,r.operating,r.balance-r.sale,r.total,r.total].forEach(v=>appendNumber(tr,v));annualFoot.append(tr);
+    $("annualNote").textContent="所有數值皆為元。期末結清／售車抵減＝剩餘車貸 "+money(r.balance)+" 元－售車收入 "+money(r.sale)+" 元。表中用車支出包含車險、牌照稅與燃料費、停車、油錢、保養、不定期及其他年繳支出；年繳項目按年度列入。";
+    clearTimeout(announceTimer);announceTimer=setTimeout(()=>{$("resultAnnouncement").textContent="持有 "+r.years+" 年總成本 "+money(r.total)+" 元，平均每月 "+money(r.monthlyCost)+" 元。";},500);
+  }
+  function appendNumber(tr,value){const td=document.createElement("td");td.className="num";td.textContent=money(value);tr.append(td);}
+  function recalc(persist=true){
+    const s=getSettings();const noLoan=Number.isFinite(s.carPrice)&&s.carPrice===s.downPayment;
+    $("loanMonths").disabled=noLoan;$("loanRate").disabled=noLoan;$("resaleValue").disabled=!s.includeResale;
+    $("efficiencyUnit").textContent=s.fuelUnit==="kmL"?"km/L":"L/100km";
+    if(Number.isFinite(s.holdingYears))$("yearsRange").value=Math.min(30,Math.max(1,s.holdingYears));
+    const r=calculate(s);displayErrors(r.errors);
+    if(r.errors.length){lastResult=null;$("principalPreview").textContent="請檢查輸入";$("purchaseSplit").style.width="0%";$("litresPreview").textContent="—";$("fuelPreview").textContent="—";$("monthlyFuelPreview").textContent="—";clearTimeout(saveTimer);return;}
+    lastResult=r;render(r);
+    if(persist){clearTimeout(saveTimer);saveTimer=setTimeout(()=>{try{localStorage.setItem(STORAGE_KEY,JSON.stringify(s));$("saveStatus").textContent="目前設定已儲存在此瀏覽器；資料不會上傳。";}catch{$("saveStatus").textContent="此瀏覽器未開放本機儲存；可下載目前試算以保留數值。";}},250);}
+  }
+  function toast(message){clearTimeout(toastTimer);$("toast").textContent=message;$("toast").hidden=false;toastTimer=setTimeout(()=>{$("toast").hidden=true;},3500);}
+  function downloadBlob(blob,name){const url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500);}
+  function saveSnapshot(){
+    if(!lastResult)return;
+    const clone=document.documentElement.cloneNode(true);
+    clone.querySelector("#saved-scenario").textContent=JSON.stringify(lastResult.s);
+    clone.querySelector("#toast").hidden=true;clone.querySelector("#resultAnnouncement").textContent="";
+    clone.querySelector("#saveStatus").textContent="此檔案已包含下載時的試算設定。";
+    const filename="car_cost_"+lastResult.years+"years.html";
+    downloadBlob(new Blob(["<!doctype html>\n"+clone.outerHTML],{type:"text/html;charset=utf-8"}),filename);
+    toast("已下載包含目前數值的完整試算工具。");
+  }
+  function exportCsv(){
+    if(!lastResult)return;const r=lastResult,s=r.s;
+    const data=[["購車持有成本試算","金額：新臺幣元；下方金額四捨五入至元"],["持有年數",r.years],["車子總價",s.carPrice],["頭期款",s.downPayment],["貸款本金",r.principal],["車貸期數（月）",r.principal?s.loanMonths:0],["車貸年利率（%）",r.principal?s.loanRate:0],["車貸月付",Math.round(r.loan.payment)],["一次性購車費用",s.purchaseFees],["每年車險",s.annualInsurance],["每年牌照稅＋燃料費",s.annualTax],["每月停車位",s.monthlyParking],["每年保養",s.annualMaintenance],["每月不定期花費",s.monthlyMisc],["每年其他支出",s.annualOther],["一年里程（km）",s.annualKm],["每公升油價",s.fuelPrice],["平均油耗",s.fuelEfficiency],["油耗單位",s.fuelUnit==="kmL"?"km/L":"L/100km"],["每年油錢",Math.round(r.fuel)],["扣除二手售價",s.includeResale?"是":"否"],["期末售車收入",r.sale],[],["年度","頭期款／一次費用","車貸本息","用車支出","期末結清／售車抵減","當年淨支出","累計淨支出"]];
+    r.annual.forEach(x=>data.push([x.year,...[x.initial,x.loan,x.operating,x.terminal,x.total,x.cumulative].map(Math.round)]));
+    data.push(["合計",...[r.upfront,r.loanPaid,r.operating,r.balance-r.sale,r.total,r.total].map(Math.round)],[],["期間費用明細","期間合計"]);
+    r.categories.forEach(c=>data.push([c.name,Math.round(c.value)]));
+    data.push(["售車收入抵減",-r.sale],["總持有成本",Math.round(r.total)],["平均每月成本",Math.round(r.monthlyCost)],["期間現金支出（不含期末結清及售車）",Math.round(r.cashPaid)],["期末剩餘車貸本金",Math.round(r.balance)],["說明","本息平均攤還，假設期末結清本金；不含未來利息、提前清償違約金與資金機會成本。"]);
+    const csv=data.map(row=>row.map(x=>'"'+String(x).replace(/"/g,'""')+'"').join(",")).join("\r\n");
+    downloadBlob(new Blob(["\ufeff"+csv],{type:"text/csv;charset=utf-8"}),"car_cost_"+r.years+"years.csv");toast("年度明細與試算參數已匯出。");
+  }
+  $("cost-form").addEventListener("submit",e=>e.preventDefault());
+  $("cost-form").addEventListener("input",e=>{
+    if(e.target.id==="yearsRange")$("holdingYears").value=e.target.value;
+    if(e.target.id==="fuelUnit"){
+      const current=Number($("fuelEfficiency").value);
+      if(e.target.value!==previousFuelUnit&&Number.isFinite(current)&&current>0)$("fuelEfficiency").value=Number((100/current).toPrecision(12));
+      previousFuelUnit=e.target.value;
+    }
+    recalc();
+  });
+  $("reset").addEventListener("click",()=>{setSettings(DEFAULTS);recalc();toast("已恢復範例數值。");});
+  $("download").addEventListener("click",saveSnapshot);
+  $("exportCsv").addEventListener("click",exportCsv);
+  $("print").addEventListener("click",()=>{if(lastResult)window.print();});
+  let start={...DEFAULTS},embedded=null;
+  try{embedded=JSON.parse($("saved-scenario").textContent);}catch{}
+  if(embedded&&typeof embedded==="object"&&validate({...DEFAULTS,...embedded}).length===0){start={...DEFAULTS,...embedded};$("saveStatus").textContent="已載入此 HTML 內保存的試算設定。";}
+  else{try{const stored=JSON.parse(localStorage.getItem(STORAGE_KEY));if(stored&&validate({...DEFAULTS,...stored}).length===0){start={...DEFAULTS,...stored};$("saveStatus").textContent="已載入上次在此瀏覽器儲存的設定。";}}catch{$("saveStatus").textContent="此瀏覽器未開放本機儲存；可下載目前試算以保留數值。";}}
+  setSettings(start);recalc(false);
+  window.carCostTool=Object.freeze({calculate,amortize,validate,defaults:{...DEFAULTS},getSettings,setSettings:s=>{setSettings({...DEFAULTS,...s});recalc(false);},getResult:()=>lastResult});
+})();
+</script>
+</body>
+</html>

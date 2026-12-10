@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="ETF 定期定額與期初投入複利試算，附近十年含息年化報酬率、成長曲線與逐年明細。">
+<title>慢慢長大 — ETF 複利試算</title>
+<style>
+:root{--bg:#f5f6f2;--paper:#fff;--ink:#203a33;--muted:#737d75;--green:#2b6652;--mint:#deeddd;--line:#e3e8df;--amber:#9a6323;--red:#aa4a3d}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;font-size:14px;line-height:1.65}button,input,select{font:inherit}button,select{cursor:pointer}button{transition:background .16s,transform .16s}button:active{transform:translateY(1px)}button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #85bca1;outline-offset:3px}a{color:var(--green);text-underline-offset:3px}header{height:88px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);max-width:1220px;margin:auto;padding:0 24px}.brand{display:flex;align-items:center;gap:11px;font-weight:800;font-size:18px;letter-spacing:2px}.mark{background:var(--green);color:white;border-radius:12px;width:36px;height:36px;display:grid;place-items:center}.mark svg{width:23px;height:23px}.header-note{font-size:12px;color:var(--muted);letter-spacing:1px}.page{max-width:1220px;padding:42px 24px 24px;margin:auto}.eyebrow{font-size:11px;letter-spacing:2px;color:var(--green);font-weight:700;display:flex;align-items:center;gap:8px}.eyebrow:before{content:"";width:6px;height:6px;border-radius:50%;background:#6f9672}h1{font-size:36px;letter-spacing:1px;margin:9px 0 8px;line-height:1.4;font-weight:750}.intro{margin:0;color:var(--muted);font-size:14px}.intro-row{display:flex;align-items:end;justify-content:space-between;margin-bottom:30px;gap:16px}.date{font-size:11px;color:var(--muted);white-space:nowrap;padding-bottom:4px}.layout{display:grid;grid-template-columns:350px minmax(0,1fr);gap:24px;align-items:start}.panel{border:1px solid var(--line);border-radius:20px;background:var(--paper);padding:26px}.section-title{font-size:15px;font-weight:750;margin:0 0 18px;display:flex;gap:10px;align-items:center}.step{font-size:10px;letter-spacing:1px;color:#93a193;font-weight:600}.etfs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.etf{border:1px solid var(--line);border-radius:10px;background:white;color:var(--ink);padding:10px 3px;text-align:center;line-height:1.5;font-weight:750}.etf span{display:block;font-size:10px;font-weight:400;color:var(--muted)}.etf[aria-pressed=true]{background:var(--green);color:white;border-color:var(--green)}.etf[aria-pressed=true] span{color:#d3e6d9}.market-note{font-size:11px;color:var(--muted);margin:11px 0 23px}.divider{height:1px;background:var(--line);margin:23px 0}.field{margin-bottom:18px}.label-row{display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:8px}label{font-size:12px;font-weight:650}.hint{font-size:10px;color:var(--muted)}.input-wrap{display:flex;border:1px solid #dce3d9;background:#fcfdfb;border-radius:10px;align-items:center;overflow:hidden}.prefix,.suffix{color:var(--muted);font-size:12px;padding:0 13px;white-space:nowrap}.input-wrap input{width:100%;min-width:0;border:0;background:transparent;padding:11px 0;font-size:18px;font-weight:650;color:var(--ink);font-variant-numeric:tabular-nums}.input-wrap input:focus{outline:0}.input-wrap:focus-within{outline:2px solid #85bca1;outline-offset:1px}.input-wrap input:first-child{padding-left:14px}.input-wrap input::-webkit-inner-spin-button{opacity:.5}input[type=range]{width:100%;accent-color:var(--green);margin:12px 0 6px}.quick-row{display:flex;gap:6px}.quick{flex:1;background:#f4f6f1;border:0;border-radius:6px;padding:5px 0;color:var(--muted);font-size:11px}.quick[aria-pressed=true]{background:var(--mint);color:var(--green);font-weight:700}.two-fields{display:grid;grid-template-columns:1fr 1fr;gap:10px}.two-fields select{width:100%;padding:9px;border:1px solid var(--line);border-radius:8px;background:white;color:var(--ink);font-size:12px}.rate-meta{color:var(--muted);font-size:10px;margin-top:8px;line-height:1.7}.rate-actions{display:flex;gap:8px;margin-top:8px}.text-btn{border:0;background:none;color:var(--green);font-size:11px;padding:0;text-decoration:underline;text-underline-offset:3px}.notice{border-radius:9px;padding:11px 12px;background:#faf3e8;border:1px solid #efdfc3;color:var(--amber);font-size:11px;margin-top:11px;line-height:1.8}.notice button{margin-top:7px;background:white;border:1px solid #d8b783;border-radius:6px;color:var(--amber);padding:5px 10px;font-size:11px}.small-note{font-size:10px;color:var(--muted);line-height:1.85;margin:15px 0 0}.results{display:grid;gap:20px}.hero{position:relative;overflow:hidden;background:#214c3d;color:#fff;border-radius:20px;padding:29px 30px 27px}.hero:after{content:"";position:absolute;width:270px;height:270px;border-radius:50%;border:1px solid #ffffff0d;right:-80px;top:-130px;box-shadow:0 0 0 38px #ffffff03,0 0 0 76px #ffffff03;pointer-events:none}.hero-top{display:flex;justify-content:space-between;align-items:center;gap:8px;color:#c6d9ca;font-size:12px}.pill{font-size:10px;background:#ffffff12;padding:4px 10px;border-radius:20px;white-space:nowrap}.amount-line{font-variant-numeric:tabular-nums;display:flex;align-items:baseline;flex-wrap:wrap;gap:9px;margin:11px 0 8px}.big-currency{font-size:17px;color:#b6cdbb}.big-amount{font-size:47px;line-height:1.25;font-weight:650;letter-spacing:-1px}.hero-desc{font-size:11px;color:#c0d3c5;min-height:19px}.hero-bottom{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;border-top:1px solid #ffffff20;margin-top:24px;padding-top:20px}.stat-label{font-size:10px;color:#bfd0c3;margin-bottom:5px}.stat-number{font-size:19px;font-weight:600;font-variant-numeric:tabular-nums}.hero .negative{color:#ffb6a5}.positive{color:var(--green)}.negative{color:var(--red)}.chart-panel{padding:24px 26px 16px}.chart-header{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:3px}.chart-header h2{font-size:14px;margin:0}.legend{display:flex;gap:14px;font-size:10px;color:var(--muted)}.legend span{display:flex;align-items:center;gap:5px}.dot{width:7px;height:7px;border-radius:50%;background:var(--green)}.dot.gray{background:#aab9a9}.chart{width:100%;height:auto;display:block;overflow:visible;touch-action:pan-y}.chart-shell{position:relative;margin-top:12px}.tooltip{position:absolute;pointer-events:none;background:#203a33;color:white;padding:9px 12px;border-radius:8px;font-size:11px;box-shadow:0 4px 18px #0002;white-space:nowrap;z-index:2}.chart-foot{font-size:10px;color:var(--muted);margin:0;text-align:center}.breakdown{margin-top:17px;border-top:1px solid var(--line);padding-top:15px}.bar{height:8px;display:flex;overflow:hidden;background:#e6ece3;border-radius:10px}.bar .principal{background:#aab9a9}.bar .profit{background:var(--green)}.bar-labels{display:flex;justify-content:space-between;gap:8px;font-size:10px;color:var(--muted);margin-top:6px}.table-panel{padding:0 25px 8px}.table-tools{display:flex;justify-content:space-between;align-items:center;gap:10px;padding-top:21px;padding-bottom:14px}.table-tools h2{font-size:14px;margin:0}.download{font-size:11px;color:var(--green);background:none;border:1px solid var(--line);border-radius:7px;padding:6px 10px}.table-wrap{max-height:310px;overflow:auto}table{border-collapse:collapse;width:100%;font-size:11px;font-variant-numeric:tabular-nums;white-space:nowrap}th{text-align:right;color:var(--muted);font-weight:500;background:#f8faf6;position:sticky;top:0}td,th{padding:11px 10px;border-bottom:1px solid #eef1ea;text-align:right}td:first-child,th:first-child{text-align:left}tbody tr:last-child td{border-bottom:0;font-weight:700}.sources{margin-top:28px;background:#eef1e9;border:1px solid var(--line);border-radius:14px;padding:17px 21px;color:#627162;font-size:11px}.sources summary{cursor:pointer;font-weight:650;color:var(--ink);font-size:12px}.sources p{max-width:1000px;line-height:1.9}.sources table th{background:#e6ebe1}.sources td{border-color:#dce3d5}.sources .table-wrap{max-height:none}footer{max-width:1220px;margin:auto;padding:10px 24px 28px;font-size:10px;color:#8a9489;display:flex;justify-content:space-between;gap:16px}.error{color:var(--red);font-size:11px;min-height:0;margin:8px 0 0}.empty{padding:70px 25px;text-align:center;color:var(--muted);font-size:13px}.saved-message{font-size:10px;color:var(--muted)}[hidden]{display:none!important}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}@media(min-width:1000px){.controls{position:sticky;top:20px}}@media(max-width:850px){.layout{grid-template-columns:300px minmax(0,1fr);gap:16px}.panel{padding:20px}.hero{padding:25px 23px}.big-amount{font-size:36px}.stat-number{font-size:16px}.hero-bottom{gap:10px}.header-note{display:none}.intro-row{align-items:start;flex-direction:column;gap:8px}.chart-header{align-items:start;flex-direction:column;gap:9px}.table-panel{padding:0 15px 8px}}@media(max-width:650px){header{height:70px;padding:0 20px}.page{padding:27px 16px 18px}h1{font-size:29px}.intro{font-size:12px}.intro-row{margin-bottom:23px}.layout{grid-template-columns:1fr}.controls{padding:22px}.etfs{grid-template-columns:repeat(3,1fr)}.market-note{margin-bottom:17px}.results{gap:16px}.big-amount{font-size:39px}.hero{padding:25px 23px}.stat-number{font-size:17px}.stat-label{font-size:10px}.legend{font-size:10px}.chart-header{flex-direction:row}.sources{padding:15px}.sources td,.sources th{padding:9px 7px}footer{padding:8px 18px 22px;flex-direction:column;gap:5px}.date{font-size:10px}.bar-labels{font-size:9px}.big-currency{font-size:14px}.pill{font-size:9px}}@media(prefers-reduced-motion:reduce){button{transition:none}}@media print{.controls,.download,footer,.sources{display:none}.layout{display:block}.hero{-webkit-print-color-adjust:exact;print-color-adjust:exact}.table-wrap{max-height:none}.results{gap:12px}.page{padding:10px}.intro-row{margin-bottom:15px}.chart-panel{break-inside:avoid}}
+.controls,.results,.results>*{min-width:0}.results{grid-template-columns:minmax(0,1fr)}.hero-bottom>div{min-width:0}.stat-number,.big-amount{overflow-wrap:anywhere}.big-amount{min-width:0;max-width:100%}
+@media(max-width:650px){.hero .stat-number{font-size:clamp(12px,3.5vw,16px)}.chart text{font-size:18px}}
+</style>
+</head>
+<body>
+<header><div class="brand"><span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 19V12M12 19V8M19 19V4" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><path d="M5 8 10 4" stroke="#b9d7a5" stroke-width="2" stroke-linecap="round"/></svg></span>慢慢長大</div><div class="header-note">讓每一份投入，都有時間的力量。</div></header>
+<main class="page">
+<div class="intro-row"><div><div class="eyebrow">ETF COMPOUND CALCULATOR</div><h1>把時間，變成資產。</h1><p class="intro">設定你的投入計畫，看見定期定額與複利累積的可能。</p></div><div class="date">歷史資料截至 2026.12.08 · 離線可用</div></div>
+<div class="layout">
+<section class="panel controls" aria-label="投資試算參數">
+<h2 class="section-title"><span class="step">01</span>選擇你的 ETF</h2>
+<div class="etfs" role="group" aria-label="ETF 快捷選單">
+<button type="button" class="etf" data-etf="0050" aria-pressed="true">0050<span>元大台灣50</span></button>
+<button type="button" class="etf" data-etf="006208" aria-pressed="false">006208<span>富邦台50</span></button>
+<button type="button" class="etf" data-etf="009816" aria-pressed="false">009816<span>凱基台灣TOP50</span></button>
+<button type="button" class="etf" data-etf="VOO" aria-pressed="false">VOO<span>美國標普500</span></button>
+<button type="button" class="etf" data-etf="QQQ" aria-pressed="false">QQQ<span>那斯達克100</span></button>
+<button type="button" class="etf" data-etf="VTI" aria-pressed="false">VTI<span>美國全市場</span></button>
+</div><p class="market-note" id="marketNote">台股 · 原幣報酬率以 TWD 計算</p>
+<h2 class="section-title"><span class="step">02</span>設定投入計畫</h2>
+<div class="field"><div class="label-row"><label for="initial">期初一次投入</label><span class="hint">投資開始時投入</span></div><div class="input-wrap"><span class="prefix currency-prefix">NT$</span><input id="initial" type="number" min="0" max="1000000000000" step="any" value="100000" inputmode="decimal" aria-describedby="inputError"></div></div>
+<div class="field"><div class="label-row"><label for="monthly">每月定期定額</label><span class="hint">每個月固定投入</span></div><div class="input-wrap"><span class="prefix currency-prefix">NT$</span><input id="monthly" type="number" min="0" max="1000000000000" step="any" value="10000" inputmode="decimal" aria-describedby="inputError"></div></div>
+<div class="field"><div class="label-row"><label for="years">投資期間</label><span class="hint">1–60 年</span></div><div class="input-wrap"><input id="years" type="number" min="1" max="60" step="1" value="20" inputmode="numeric" aria-describedby="inputError"><span class="suffix">年</span></div><input id="yearsRange" type="range" min="1" max="60" value="20" aria-label="投資年數滑桿"><div class="quick-row" role="group" aria-label="投資年數快捷"><button class="quick" data-years="5" aria-pressed="false">5 年</button><button class="quick" data-years="10" aria-pressed="false">10 年</button><button class="quick" data-years="20" aria-pressed="true">20 年</button><button class="quick" data-years="30" aria-pressed="false">30 年</button></div></div>
+<div class="two-fields"><div><div class="label-row"><label for="currency">試算幣別</label></div><select id="currency"><option value="TWD">TWD 新台幣</option><option value="USD">USD 美元</option></select></div><div><div class="label-row"><label for="timing">每月扣款時間</label></div><select id="timing"><option value="end">月底投入</option><option value="begin">月初投入</option></select></div></div>
+<div class="divider"></div><h2 class="section-title"><span class="step">03</span>年化報酬率假設</h2>
+<div class="input-wrap"><input id="rate" type="number" min="-99.9" max="100" step="any" value="21.23" inputmode="decimal" aria-describedby="rateMeta inputError"><span class="suffix">%／年</span></div>
+<div class="rate-meta" id="rateMeta"></div><div class="rate-actions"><button type="button" class="text-btn" id="resetRate">還原近十年歷史值</button></div>
+<div class="notice" id="shortHistory" hidden>009816 可得歷史未滿十年，無法提供近十年報酬率。請輸入假設值，或使用下方參考情境。<br><button type="button" id="useProxy">以 0050 的近十年報酬率作參考</button></div>
+<p id="inputError" class="error" role="alert"></p><p class="small-note">假設配息全數再投入、報酬率固定。歷史績效不代表未來，實際市場報酬不會每月固定成長。高歷史報酬率長期外推，結果可能偏樂觀。</p>
+</section>
+<section class="results" aria-label="試算結果">
+<div class="hero"><div class="hero-top"><span id="horizonLabel">20 年後，預估累積資產</span><span class="pill" id="profilePill">0050 · 歷史 CAGR</span></div><div class="amount-line"><span class="big-currency" id="resultCurrency">NT$</span><span class="big-amount" id="totalValue">—</span></div><div class="hero-desc" id="heroDesc" aria-live="polite"></div><div class="hero-bottom"><div><div class="stat-label">累積投入本金</div><div class="stat-number" id="principalValue">—</div></div><div><div class="stat-label">預估投資獲利</div><div class="stat-number" id="gainValue">—</div></div><div><div class="stat-label">累積總報酬率</div><div class="stat-number" id="returnValue">—</div></div></div></div>
+<div class="panel chart-panel"><div class="chart-header"><h2>讓成長，慢慢發生</h2><div class="legend"><span><i class="dot"></i>預估資產</span><span><i class="dot gray"></i>投入本金</span></div></div><div class="chart-shell" id="chartShell"><svg class="chart" id="chart" viewBox="0 0 680 290" role="img" aria-label="逐年預估資產與投入本金曲線"></svg><div class="tooltip" id="tooltip" hidden></div></div><p class="chart-foot" id="chartFoot">移至曲線或輕觸圖表，查看各年金額。</p><div class="breakdown"><div class="bar" aria-hidden="true"><span class="principal" id="principalBar"></span><span class="profit" id="profitBar"></span></div><div class="bar-labels"><span id="principalRatio">投入本金</span><span id="gainRatio">投資獲利</span></div></div></div>
+<div class="panel table-panel"><div class="table-tools"><h2>每一年的累積</h2><button class="download" type="button" id="download">↓ 下載 CSV 明細</button></div><div class="table-wrap"><table><caption class="sr-only">逐年期末資產、累積本金、獲利及總報酬率</caption><thead><tr><th scope="col">期間</th><th scope="col">投入本金</th><th scope="col">期末資產</th><th scope="col">投資獲利</th><th scope="col">總報酬率</th></tr></thead><tbody id="annualRows"></tbody></table></div><p class="saved-message" id="downloadStatus" role="status"></p></div>
+</section></div>
+<details class="sources" id="sources"><summary>資料來源、009816 說明與計算方式</summary><p>資料擷取日：2026/12/10。五檔滿十年的 ETF 統一採用 <strong>2016/12/08–2026/12/08</strong> 的 Yahoo Finance 調整後收盤價（Adjusted Close），作為含配息再投入及分割調整的總報酬近似。此處「近十年平均」採<strong>年化複合報酬率 CAGR</strong>，不是十個年度報酬率的算術平均。快捷值四捨五入至小數點後兩位，並以該值試算。資料為內建快照，不會自動更新。</p><div class="table-wrap"><table><thead><tr><th>ETF／來源</th><th>起始日</th><th>截止日</th><th>起始調整價</th><th>截止調整價</th><th>十年 CAGR</th></tr></thead><tbody id="sourceRows"></tbody></table></div><p><strong>009816：</strong>本次資料最早可得日期為 2026/01/23，未滿十年，故不提供十年 CAGR，也不將不足一年的績效年化作為預設。選用「參考 0050」只是一個替代假設；兩者指數規則及費用可能不同，不能視為 009816 的實際歷史績效。</p><p><strong>計算：</strong>CAGR =（截止調整價 ÷ 起始調整價）<sup>365.25 ÷ 相隔日數</sup> − 1。有效月報酬率 r =（1 + 年化報酬率）<sup>1/12</sup> − 1。月底投入時，每月資產 = 上月資產 ×（1 + r）+ 每月投入；月初投入時，每月資產 =（上月資產 + 每月投入）×（1 + r）。期初投入於第 0 月進場。總報酬率 =（期末資產 − 累積本金）÷ 累積本金，並非資金加權年化報酬率；本金為零時不定義。</p><p><strong>幣別與成本：</strong>0050、006208 的歷史報酬以新台幣計，VOO、QQQ、VTI 以美元計。試算幣別僅決定投入與結果的共同計價單位，不會換算本金；跨幣別使用報酬率時假設匯率固定。基金內扣費用已反映於歷史價格，不再重複扣除。未另扣個人配息稅、海外預扣稅、交易稅、手續費、換匯成本，也未調整通膨。假設可按金額完整投入，未考慮零股或整股限制。</p></details>
+</main><footer><span>慢慢長大 · ETF 投資計畫工具</span><span>此為固定報酬率情境試算，並非歷史定期定額回測或未來績效保證。</span></footer>
+<script id="marketData" type="application/json">{
+  "0050.TW": {
+    "symbol": "0050.TW",
+    "start": "2016-12-08",
+    "end": "2026-12-08",
+    "startAdjustedClose": 13.323690414428711,
+    "endAdjustedClose": 91.30000305175781,
+    "years": 9.998631074606434,
+    "cagr": 21.226082138505188,
+    "hasTenYears": true,
+    "currency": "TWD",
+    "url": "https://finance.yahoo.com/quote/0050.TW/history/"
+  },
+  "006208.TW": {
+    "symbol": "006208.TW",
+    "start": "2016-12-08",
+    "end": "2026-12-08",
+    "startAdjustedClose": 28.974689483642578,
+    "endAdjustedClose": 205.8000030517578,
+    "years": 9.998631074606434,
+    "cagr": 21.66182185803358,
+    "hasTenYears": true,
+    "currency": "TWD",
+    "url": "https://finance.yahoo.com/quote/006208.TW/history/"
+  },
+  "009816.TW": {
+    "symbol": "009816.TW",
+    "start": "2026-01-23",
+    "end": "2026-12-08",
+    "startAdjustedClose": 10.0,
+    "endAdjustedClose": 13.470000267028809,
+    "years": 0.8733744010951403,
+    "cagr": 40.64486458837355,
+    "hasTenYears": false,
+    "currency": "TWD",
+    "url": "https://finance.yahoo.com/quote/009816.TW/history/"
+  },
+  "VOO": {
+    "symbol": "VOO",
+    "start": "2016-12-08",
+    "end": "2026-12-08",
+    "startAdjustedClose": 175.58160400390625,
+    "endAdjustedClose": 665.8800048828125,
+    "years": 9.998631074606434,
+    "cagr": 14.261421368521155,
+    "hasTenYears": true,
+    "currency": "USD",
+    "url": "https://finance.yahoo.com/quote/VOO/history/"
+  },
+  "QQQ": {
+    "symbol": "QQQ",
+    "start": "2016-12-08",
+    "end": "2026-12-08",
+    "startAdjustedClose": 110.80372619628906,
+    "endAdjustedClose": 649.72998046875,
+    "years": 9.998631074606434,
+    "cagr": 19.351634610435763,
+    "hasTenYears": true,
+    "currency": "USD",
+    "url": "https://finance.yahoo.com/quote/QQQ/history/"
+  },
+  "VTI": {
+    "symbol": "VTI",
+    "start": "2016-12-08",
+    "end": "2026-12-08",
+    "startAdjustedClose": 99.37433624267578,
+    "endAdjustedClose": 357.760009765625,
+    "years": 9.998631074606434,
+    "cagr": 13.668301852498876,
+    "hasTenYears": true,
+    "currency": "USD",
+    "url": "https://finance.yahoo.com/quote/VTI/history/"
+  }
+}</script>
+<script>
+'use strict';
+const MARKET_DATA=JSON.parse(document.getElementById('marketData').textContent);
+const ETF={ '0050':{name:'元大台灣50',symbol:'0050.TW'},'006208':{name:'富邦台50',symbol:'006208.TW'},'009816':{name:'凱基台灣TOP50',symbol:'009816.TW'},VOO:{name:'Vanguard S&P 500',symbol:'VOO'},QQQ:{name:'Invesco QQQ',symbol:'QQQ'},VTI:{name:'Vanguard Total Stock Market',symbol:'VTI'}};
+const $=id=>document.getElementById(id);
+let selected='0050',rateMode='history',annual=[],lastParams=null,chartPoints=[];
+const fmt=new Intl.NumberFormat('zh-TW',{maximumFractionDigits:0});
+const money=n=>fmt.format(Math.round(n));
+const percent=n=>Number.isFinite(n)?(n>0?'+':'')+n.toFixed(2)+'%':'—';
+const roundedRate=code=>Number(MARKET_DATA[ETF[code].symbol].cagr.toFixed(2));
+function simulate(initial,monthly,years,rate,timing){
+ const r=Math.expm1(Math.log1p(rate/100)/12);let value=initial;const rows=[{year:0,principal:initial,value,gain:0,returnRate:initial>0?0:null}];
+ for(let month=1;month<=years*12;month++){value=timing==='begin'?(value+monthly)*(1+r):value*(1+r)+monthly;if(month%12===0){const principal=initial+monthly*month,gain=value-principal;rows.push({year:month/12,principal,value,gain,returnRate:principal>0?gain/principal*100:null});}}
+ return rows;
+}
+function getParams(){
+ const ids=['initial','monthly','years','rate'];let invalid=null;
+ for(const id of ids){const input=$(id),bad=input.value.trim()===''||!input.checkValidity()||!Number.isFinite(Number(input.value));input.setAttribute('aria-invalid',String(bad));if(bad&&!invalid)invalid=id;}
+ if(invalid){const messages={initial:'期初投入請輸入 0 至 1 兆之間的金額。',monthly:'每月投入請輸入 0 至 1 兆之間的金額。',years:'投資期間請輸入 1 至 60 的整數。',rate:selected==='009816'&&$('rate').value===''?'009816 尚無十年資料。請輸入假設報酬率，或選用 0050 參考情境。':'年化報酬率請輸入 −99.9% 至 100% 之間的數字。'};return {error:messages[invalid]};}
+ return {initial:Number($('initial').value),monthly:Number($('monthly').value),years:Number($('years').value),rate:Number($('rate').value),timing:$('timing').value,currency:$('currency').value};
+}
+function updateMeta(){
+ const data=MARKET_DATA[ETF[selected].symbol],isTaiwan=data.currency==='TWD';
+ $('marketNote').textContent=(isTaiwan?'台股':'美股')+' · 原幣報酬率以 '+data.currency+' 計算'+(data.currency!==$('currency').value?' · 試算假設匯率固定':'');
+ $('shortHistory').hidden=selected!=='009816';$('resetRate').hidden=selected==='009816';
+ $('rateMeta').textContent=rateMode==='history'?'近十年含息 CAGR · 2016/12/08–2026/12/08':rateMode==='proxy'?'替代假設：採 0050 近十年 CAGR，非 009816 歷史績效。':selected==='009816'&&$('rate').value===''?'未滿十年 · 請設定你的報酬率假設。':'自訂情境 · 可調低報酬率，觀察不同結果。';
+ $('profilePill').textContent=selected+' · '+(rateMode==='history'?'歷史 CAGR':rateMode==='proxy'?'0050 參考情境':'自訂假設');
+}
+function clearResult(message){
+ annual=[];lastParams=null;chartPoints=[];['totalValue','principalValue','gainValue','returnValue'].forEach(id=>{$(id).textContent='—';$(id).classList.remove('negative');});$('heroDesc').textContent=message;$('annualRows').replaceChildren();$('chart').innerHTML='<text x="340" y="145" text-anchor="middle" fill="#737d75" font-size="13">請先完成左側參數設定</text>';$('download').disabled=true;$('principalBar').style.width='0';$('profitBar').style.width='0';$('principalRatio').textContent='投入本金';$('gainRatio').textContent='投資獲利';$('tooltip').hidden=true;
+}
+function render(){
+ updateMeta();const p=getParams();$('inputError').textContent=p.error||'';$('downloadStatus').textContent='';
+ const symbol=$('currency').value==='TWD'?'NT$':'US$';document.querySelectorAll('.currency-prefix').forEach(el=>el.textContent=symbol);$('resultCurrency').textContent=symbol;
+ document.querySelectorAll('[data-years]').forEach(el=>el.setAttribute('aria-pressed',String(Number(el.dataset.years)===Number($('years').value))));
+ if(p.error){clearResult(p.error);return;}
+ $('yearsRange').value=p.years;lastParams=p;annual=simulate(p.initial,p.monthly,p.years,p.rate,p.timing);const final=annual[annual.length-1];
+ $('horizonLabel').textContent=p.years+' 年後，預估累積資產';$('totalValue').textContent=money(final.value);$('principalValue').textContent=money(final.principal);$('gainValue').textContent=(final.gain>0?'+':'')+money(final.gain);$('returnValue').textContent=percent(final.returnRate);
+ ['gainValue','returnValue'].forEach(id=>$(id).classList.toggle('negative',final.gain<0));
+ $('heroDesc').textContent='期初 '+symbol+' '+money(p.initial)+' ＋ 每月 '+symbol+' '+money(p.monthly)+' · 假設年化 '+p.rate.toFixed(2)+'%'+(rateMode==='proxy'?'（0050 替代假設）':'');
+ const share=final.value>0?Math.min(100,final.principal/final.value*100):0;$('principalBar').style.width=share+'%';$('profitBar').style.width=(100-share)+'%';
+ $('principalRatio').textContent=final.gain<0?'本金 '+money(final.principal):'本金占 '+(final.value>0?share.toFixed(1):'0.0')+'%';$('gainRatio').textContent=final.gain<0?'低於本金 '+money(-final.gain):'獲利占 '+(final.value>0?(100-share).toFixed(1):'0.0')+'%';
+ $('annualRows').innerHTML=annual.map(row=>'<tr><td>'+(row.year===0?'期初':'第 '+row.year+' 年')+'</td><td>'+money(row.principal)+'</td><td>'+money(row.value)+'</td><td class="'+(row.gain<0?'negative':'positive')+'">'+(row.gain>0?'+':'')+money(row.gain)+'</td><td>'+percent(row.returnRate)+'</td></tr>').join('');
+ $('download').disabled=false;drawChart();
+}
+function axisLabel(n){const abs=Math.abs(n);return abs>=1e12?(n/1e12).toFixed(1)+'兆':abs>=1e8?(n/1e8).toFixed(1)+'億':abs>=1e4?(n/1e4).toFixed(abs>=1e6?0:1)+'萬':money(n);}
+function drawChart(){
+ const width=680,height=290,left=66,right=18,top=19,bottom=33,w=width-left-right,h=height-top-bottom,max=Math.max(...annual.map(d=>Math.max(d.value,d.principal)),1)*1.10;
+ const x=y=>left+y/lastParams.years*w, y=v=>top+h-v/max*h;
+ chartPoints=annual.map(d=>({x:x(d.year),y:y(d.value),row:d}));
+ const line=chartPoints.map((p,i)=>(i?'L':'M')+p.x.toFixed(2)+','+p.y.toFixed(2)).join(' '),principal=annual.map((p,i)=>(i?'L':'M')+x(p.year).toFixed(2)+','+y(p.principal).toFixed(2)).join(' ');
+ let svg='<defs><linearGradient id="area" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#76a887" stop-opacity=".26"/><stop offset="100%" stop-color="#76a887" stop-opacity=".02"/></linearGradient></defs>';
+ for(let i=0;i<=4;i++){const val=max*i/4,yy=y(val);svg+='<line x1="'+left+'" y1="'+yy+'" x2="'+(width-right)+'" y2="'+yy+'" stroke="#e9eee5" stroke-dasharray="3 5"/><text x="'+(left-10)+'" y="'+(yy+4)+'" text-anchor="end" fill="#8a9587" font-size="10">'+axisLabel(val)+'</text>';}
+ const ticks=[...new Set([0,Math.round(lastParams.years*.25),Math.round(lastParams.years*.5),Math.round(lastParams.years*.75),lastParams.years])];for(const yr of ticks){svg+='<text x="'+x(yr)+'" y="'+(height-8)+'" text-anchor="middle" fill="#8a9587" font-size="10">'+yr+' 年</text>';}
+ svg+='<path d="'+line+' L'+x(lastParams.years)+','+(top+h)+' L'+left+','+(top+h)+' Z" fill="url(#area)"/><path d="'+principal+'" fill="none" stroke="#aab9a9" stroke-width="2" stroke-dasharray="5 5"/><path d="'+line+'" fill="none" stroke="#2b6652" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="'+chartPoints.at(-1).x+'" cy="'+chartPoints.at(-1).y+'" r="4" fill="#2b6652" stroke="white" stroke-width="2"/><g id="crosshair" visibility="hidden"><line id="hoverLine" y1="'+top+'" y2="'+(top+h)+'" stroke="#8da58c" stroke-dasharray="3 3"/><circle id="hoverDot" r="4" fill="#2b6652" stroke="white" stroke-width="2"/></g>';
+ $('chart').innerHTML=svg;$('chart').setAttribute('aria-label',selected+' '+lastParams.years+' 年資產成長圖，期末 '+money(annual.at(-1).value)+' '+lastParams.currency+'，投入本金 '+money(annual.at(-1).principal));$('tooltip').hidden=true;
+}
+function selectETF(code){selected=code;rateMode=code==='009816'?'custom':'history';$('rate').value=code==='009816'?'':roundedRate(code);document.querySelectorAll('[data-etf]').forEach(el=>el.setAttribute('aria-pressed',String(el.dataset.etf===code)));render();}
+document.querySelectorAll('[data-etf]').forEach(el=>el.addEventListener('click',()=>selectETF(el.dataset.etf)));
+document.querySelectorAll('[data-years]').forEach(el=>el.addEventListener('click',()=>{$('years').value=el.dataset.years;render();}));
+['initial','monthly','years','rate'].forEach(id=>$(id).addEventListener('input',()=>{if(id==='rate')rateMode='custom';render();}));
+['currency','timing'].forEach(id=>$(id).addEventListener('change',render));
+$('yearsRange').addEventListener('input',()=>{$('years').value=$('yearsRange').value;render();});
+$('resetRate').addEventListener('click',()=>{rateMode='history';$('rate').value=roundedRate(selected);render();});
+$('useProxy').addEventListener('click',()=>{rateMode='proxy';$('rate').value=roundedRate('0050');render();});
+$('chart').addEventListener('pointermove',event=>{
+ if(!chartPoints.length)return;const rect=$('chart').getBoundingClientRect(),pos=(event.clientX-rect.left)/rect.width*680;const point=chartPoints.reduce((a,b)=>Math.abs(a.x-pos)<Math.abs(b.x-pos)?a:b);const row=point.row;
+ $('crosshair').setAttribute('visibility','visible');$('hoverLine').setAttribute('x1',point.x);$('hoverLine').setAttribute('x2',point.x);$('hoverDot').setAttribute('cx',point.x);$('hoverDot').setAttribute('cy',point.y);
+ const tip=$('tooltip');tip.hidden=false;tip.innerHTML=(row.year===0?'期初':'第 '+row.year+' 年')+'<br>預估資產 '+lastParams.currency+' '+money(row.value)+'<br>投入本金 '+money(row.principal);const shell=$('chartShell').getBoundingClientRect();tip.style.left=Math.max(0,Math.min(shell.width-tip.offsetWidth,(point.x/680)*rect.width-tip.offsetWidth/2))+'px';tip.style.top=Math.max(0,point.y/290*rect.height-tip.offsetHeight-12)+'px';
+});
+$('chart').addEventListener('pointerleave',()=>{$('tooltip').hidden=true;if($('crosshair'))$('crosshair').setAttribute('visibility','hidden');});
+$('download').addEventListener('click',()=>{
+ if(!lastParams)return;const p=lastParams,source=rateMode==='history'?'近十年歷史 CAGR':rateMode==='proxy'?'0050 近十年 CAGR 替代假設':'使用者自訂';
+ const lines=[['ETF',selected],['報酬率來源',source],['歷史參考期間','2016/12/08–2026/12/08'],['幣別',p.currency],['期初投入',p.initial],['每月投入',p.monthly],['投入年數',p.years],['假設年化報酬率(%)',p.rate],['扣款時間',p.timing==='end'?'月底':'月初'],['說明','配息再投入；固定匯率；未扣個人稅費；非歷史回測'],[],['年度','累積本金','期末資產','投資獲利','累積總報酬率(%)'],...annual.map(r=>[r.year,r.principal.toFixed(2),r.value.toFixed(2),r.gain.toFixed(2),r.returnRate===null?'':r.returnRate.toFixed(4)])];
+ const csv='\ufeff'+lines.map(row=>row.map(cell=>'"'+String(cell).replaceAll('"','""')+'"').join(',')).join('\r\n');const url=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8;'})),a=document.createElement('a');a.href=url;a.download='ETF_'+selected+'_'+p.years+'年_'+p.currency+'.csv';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);$('downloadStatus').textContent='已產生 CSV，包含目前參數與逐年明細。';
+});
+$('sourceRows').innerHTML=Object.entries(ETF).map(([code,e])=>{const d=MARKET_DATA[e.symbol];return '<tr><td><a href="'+d.url+'" target="_blank" rel="noopener noreferrer">'+code+' ↗</a></td><td>'+d.start+'</td><td>'+d.end+'</td><td>'+d.startAdjustedClose.toFixed(4)+'</td><td>'+d.endAdjustedClose.toFixed(4)+'</td><td>'+(d.hasTenYears?d.cagr.toFixed(2)+'%':'未滿十年')+'</td></tr>';}).join('');
+render();
+</script>
+</body>
+</html>

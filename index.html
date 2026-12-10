@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="理財試算工具入口：定存與通膨、市值型 ETF、高股息 ETF、房貸及購車持有成本。">
+  <title>好好算｜理財工具箱</title>
+  <style>
+    :root { color-scheme: light; --bg: #f4f5f0; --paper: #fff; --ink: #1a302e; --muted: #62716e; --line: #dfe6e0; --green: #17665b; --mint: #e5f0e8; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--ink); font-family: "Microsoft JhengHei", "Noto Sans TC", system-ui, sans-serif; line-height: 1.7; }
+    a { color: inherit; }
+    a:focus-visible { outline: 3px solid var(--green); outline-offset: 5px; }
+    .skip { position: absolute; top: -100px; left: 20px; z-index: 2; padding: 10px 18px; background: white; border-radius: 8px; }
+    .skip:focus { top: 12px; }
+    .wrap { width: min(1120px, calc(100% - 48px)); margin-inline: auto; }
+    header { border-bottom: 1px solid var(--line); }
+    .header-inner { min-height: 86px; display: flex; justify-content: space-between; align-items: center; gap: 20px; }
+    .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; font-size: 20px; font-weight: 700; }
+    .brand-mark { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 12px; color: white; background: var(--green); font-size: 23px; }
+    .header-note { color: var(--muted); font-size: 13px; }
+    .intro { display: grid; grid-template-columns: 1.3fr 1fr; align-items: center; gap: 48px; padding: 64px 0 52px; }
+    .eyebrow { color: var(--green); font-size: 11px; font-weight: 700; letter-spacing: 2px; }
+    h1 { margin: 16px 0; font-size: clamp(32px, 4.6vw, 50px); line-height: 1.35; letter-spacing: -1px; }
+    .intro p { margin: 0; max-width: 500px; font-size: 15px; color: var(--muted); }
+    .intro-panel { position: relative; overflow: hidden; background: #214c3d; color: white; border-radius: 24px; padding: 32px; }
+    .intro-panel::after { content: ""; position: absolute; width: 180px; height: 180px; right: -80px; top: -95px; border: 1px solid #ffffff26; border-radius: 50%; box-shadow: 0 0 0 30px #ffffff06, 0 0 0 60px #ffffff04; pointer-events: none; }
+    .panel-label { color: #c4dbcc; font-size: 12px; }
+    .intro-panel strong { display: block; position: relative; margin: 14px 0 20px; font-size: 23px; line-height: 1.6; font-weight: 600; }
+    .panel-bottom { display: flex; gap: 18px; border-top: 1px solid #ffffff26; padding-top: 16px; color: #c4dbcc; font-size: 12px; }
+    .section-heading { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; margin-bottom: 20px; }
+    .section-heading h2 { font-size: 21px; margin: 0; }
+    .section-heading span { font-size: 12px; color: var(--muted); }
+    .tools { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+    .card { display: flex; flex-direction: column; padding: 26px; background: var(--paper); border: 1px solid var(--line); border-radius: 20px; text-decoration: none; transition: transform .18s ease, border-color .18s ease, box-shadow .18s ease; }
+    .card:hover { transform: translateY(-4px); border-color: #97b5a6; box-shadow: 0 12px 28px #1a302e0a; }
+    .card-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+    .icon { display: grid; place-items: center; width: 46px; height: 46px; border-radius: 14px; background: var(--mint); color: var(--green); }
+    .icon svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+    .tag { color: var(--muted); font-size: 11px; }
+    .card h3 { margin: 22px 0 9px; font-size: 19px; }
+    .card p { flex: 1; margin: 0 0 26px; color: var(--muted); font-size: 13px; line-height: 1.9; }
+    .card-bottom { display: flex; justify-content: space-between; align-items: center; border-top: 1px solid #edf0eb; padding-top: 16px; font-size: 12px; font-weight: 700; color: var(--green); }
+    .arrow { font-size: 20px; line-height: 1; }
+    .warm .icon { background: #f7ebde; color: #9a6235; }
+    .blue .icon { background: #e8eff7; color: #436b8e; }
+    .guide { align-self: center; padding: 26px; }
+    .guide h3 { margin: 0 0 12px; font-size: 17px; }
+    .guide p { color: var(--muted); font-size: 13px; margin: 0; line-height: 1.9; }
+    footer { display: flex; justify-content: space-between; gap: 20px; margin-top: 48px; padding: 24px 0; border-top: 1px solid var(--line); color: var(--muted); font-size: 11px; }
+    footer p { margin: 0; }
+    @media (max-width: 900px) { .intro { gap: 28px; } .tools { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 600px) {
+      .wrap { width: calc(100% - 36px); }
+      .header-inner { min-height: 72px; }
+      .header-note { font-size: 11px; }
+      .brand { font-size: 18px; gap: 9px; }
+      .intro { grid-template-columns: 1fr; gap: 26px; padding: 36px 0; }
+      .intro-panel { padding: 24px; }
+      .intro-panel strong { font-size: 21px; margin: 10px 0 16px; }
+      .tools { grid-template-columns: 1fr; gap: 16px; }
+      .card { padding: 24px; }
+      .card h3 { margin-top: 18px; }
+      .guide { padding: 16px 8px; }
+      footer { flex-direction: column; gap: 6px; margin-top: 24px; }
+    }
+    @media (prefers-reduced-motion: reduce) { .card { transition: none; } .card:hover { transform: none; } }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#tools">跳至試算工具</a>
+  <header>
+    <div class="wrap header-inner">
+      <a class="brand" href="./index.html" aria-label="好好算首頁"><span class="brand-mark" aria-hidden="true">＋</span>好好算</a>
+      <span class="header-note">你的日常理財工具箱</span>
+    </div>
+  </header>
+  <main class="wrap">
+    <section class="intro" aria-labelledby="intro-title">
+      <div>
+        <div class="eyebrow">MONEY TOOLBOX</div>
+        <h1 id="intro-title">每個人生計畫，<br>先好好算一算。</h1>
+        <p>從第一筆存款，到投資、買房與買車。把想法換成數字，讓下一步更清楚。</p>
+      </div>
+      <div class="intro-panel">
+        <div class="panel-label">讓數字，陪你做決定</div>
+        <strong>存下現在的努力，<br>算出未來的可能。</strong>
+        <div class="panel-bottom"><span>5 個實用工具</span><span>直接開啟 · 離線可用</span></div>
+      </div>
+    </section>
+    <nav id="tools" aria-labelledby="tools-title">
+      <div class="section-heading"><h2 id="tools-title">今天想算什麼？</h2><span>選擇工具，開始試算</span></div>
+      <div class="tools">
+        <a class="card blue" href="./deposit_calculator_v2.html">
+          <div class="card-top"><span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 10h16M5 10v9m5-9v9m4-9v9m5-9v9M3 21h18M3 7l9-4 9 4v3H3z"/></svg></span><span class="tag">儲蓄規劃</span></div>
+          <h3>定存與通膨</h3>
+          <p>比較定存利息、稅費與通膨影響，看看存款未來的實質購買力。</p>
+          <div class="card-bottom"><span>開始試算</span><span class="arrow" aria-hidden="true">↗</span></div>
+        </a>
+        <a class="card" href="./Market-Cap-Weighted-ETF.html">
+          <div class="card-top"><span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 4v16h16M7 15l5-5 4 3 5-7M16 6h5v5"/></svg></span><span class="tag">長期投資</span></div>
+          <h3>市值型 ETF 複利</h3>
+          <p>設定定期定額與報酬率假設，觀察投入本金和資產隨時間累積的變化。</p>
+          <div class="card-bottom"><span>開始試算</span><span class="arrow" aria-hidden="true">↗</span></div>
+        </a>
+        <a class="card" href="./High-Dividend-Yield-ETF.html">
+          <div class="card-top"><span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v6c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/></svg></span><span class="tag">配息規劃</span></div>
+          <h3>高股息 ETF 配息</h3>
+          <p>從目標配息反推所需本金，估算稅費後實領金額，規劃現金流。</p>
+          <div class="card-bottom"><span>開始試算</span><span class="arrow" aria-hidden="true">↗</span></div>
+        </a>
+        <a class="card warm" href="./house_mortgage.html">
+          <div class="card-top"><span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8M5 9v12h14V9M9 21v-8h6v8"/></svg></span><span class="tag">購屋計畫</span></div>
+          <h3>房貸試算</h3>
+          <p>調整貸款金額、利率與年限，了解每月還款負擔，為成家做好準備。</p>
+          <div class="card-bottom"><span>開始試算</span><span class="arrow" aria-hidden="true">↗</span></div>
+        </a>
+        <a class="card blue" href="./car_ownership_cost_calculator.html">
+          <div class="card-top"><span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 10l2-6h12l2 6M3 10h18v8H3zM5 18v3m14-3v3M6 14h2m8 0h2"/></svg></span><span class="tag">用車支出</span></div>
+          <h3>購車持有成本</h3>
+          <p>一起計入購車、車貸、停車與油錢，掌握每月用車負擔和長期支出。</p>
+          <div class="card-bottom"><span>開始試算</span><span class="arrow" aria-hidden="true">↗</span></div>
+        </a>
+        <div class="guide">
+          <h3>從一個問題開始。</h3>
+          <p>選擇對應的工具，輸入自己的條件，再調整不同情境。多算幾次，找到適合自己的節奏。</p>
+        </div>
+      </div>
+    </nav>
+  </main>
+  <footer class="wrap"><p>好好算 · 把生活計畫，算得更清楚。</p><p>點選工具卡片即可前往對應頁面。</p></footer>
+</body>
+</html>
