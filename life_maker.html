@@ -7,6 +7,26 @@
   <title>積日｜生涯儲蓄計算器</title>
   <style>
     :root{--ink:#253c32;--muted:#7b837b;--green:#285640;--lime:#dce9bb;--paper:#f7f8f3;--line:#e5e9df;--white:#fff;--orange:#ab7044}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:Inter,"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;font-size:14px;-webkit-font-smoothing:antialiased}button,input,select{font:inherit}button{cursor:pointer}button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #98b86b;outline-offset:4px}header{height:88px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;max-width:1440px;margin:auto;padding:0 48px}.brand{display:flex;align-items:center;gap:12px}.brand-icon{width:36px;height:36px;background:var(--green);border-radius:11px;display:grid;place-items:center;color:var(--lime)}.brand-name{font-size:22px;font-weight:750;letter-spacing:3px}.brand-sub{font-size:10px;color:var(--muted);letter-spacing:2px;margin-top:3px}.header-note{display:flex;gap:8px;align-items:center;color:var(--muted);font-size:12px}.dot{width:6px;height:6px;background:#83a36b;border-radius:50%;display:inline-block}main{max-width:1440px;margin:auto;padding:38px 48px 24px}.intro{display:flex;justify-content:space-between;align-items:center;margin-bottom:30px}.eyebrow{font-size:11px;letter-spacing:2px;color:#79896f;font-weight:600;margin-bottom:12px}h1{font-size:30px;letter-spacing:1px;font-weight:650;margin:0 0 11px}h1 span{font-family:Georgia,serif;font-style:italic;color:#81945b}p{line-height:1.8;margin:0}.subtitle{color:var(--muted);font-size:13px}.intro-art{width:200px;height:94px;margin-right:22px}.layout{display:grid;grid-template-columns:310px minmax(0,1fr);gap:26px;align-items:start}.panel{background:var(--white);border:1px solid var(--line);border-radius:16px}.inputs{padding:24px;position:sticky;top:20px}.section-title{font-size:15px;font-weight:650;margin:0;display:flex;align-items:center;gap:8px}.section-title .number{font-size:10px;background:#eef2e6;color:#728257;border-radius:5px;padding:4px 6px}.section-desc{font-size:11px;color:var(--muted);margin-top:7px}.fields{display:grid;gap:18px;margin-top:24px}.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}label{display:block;font-size:12px;font-weight:550;margin-bottom:9px}.input-wrap{position:relative;display:flex;align-items:center}.input-wrap input{width:100%;border:1px solid #dfe5d9;border-radius:8px;padding:11px 34px 11px 12px;background:#fcfdf9;color:var(--ink);outline:none;min-width:0;font-variant-numeric:tabular-nums;transition:border-color .2s,box-shadow .2s}.input-wrap input:focus{border-color:#7d9d67;box-shadow:0 0 0 3px #edf2e6}.input-wrap span{position:absolute;right:12px;color:#92998e;font-size:11px;pointer-events:none}input::-webkit-inner-spin-button{appearance:none}input[type=number]{-moz-appearance:textfield}.hint{font-size:10px;color:#93998e;margin-top:6px;line-height:1.6}.divider{border:0;border-top:1px solid var(--line);margin:24px 0}.income-label{display:flex;justify-content:space-between;align-items:center}.tag{font-size:9px;background:#edf3e5;color:#72845e;padding:3px 6px;border-radius:4px;font-weight:400}details summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;font-size:12px;font-weight:600}details summary::-webkit-details-marker{display:none}summary:after{content:'＋';color:var(--muted)}details[open] summary:after{content:'−'}details .fields{margin-top:18px;gap:15px}.save-note{background:#f4f7ed;color:#7d8c69;padding:12px;border-radius:8px;font-size:10px;line-height:1.7;margin-top:24px;display:flex;gap:8px}.reset{background:none;border:0;font-size:11px;color:var(--muted);display:block;margin:15px auto 0;padding:6px}.results{min-width:0}.result-top{display:flex;align-items:center;justify-content:space-between;margin:1px 0 17px}.result-top h2{font-size:14px;font-weight:600;margin:0}.pill{display:flex;align-items:center;gap:6px;border:1px solid var(--line);background:white;padding:5px 9px;border-radius:20px;font-size:10px;color:var(--muted)}.cards{display:grid;grid-template-columns:1.28fr 1fr 1fr;gap:14px;margin-bottom:22px}.stat{padding:22px 20px;border-radius:13px;background:#fff;border:1px solid var(--line);position:relative;overflow:hidden}.stat.primary{background:var(--green);border-color:var(--green);color:white}.stat.primary:after{content:'';position:absolute;width:130px;height:130px;border-radius:50%;border:1px solid #ffffff12;right:-65px;bottom:-65px;box-shadow:0 0 0 24px #ffffff05,0 0 0 49px #ffffff04}.stat-label{font-size:11px;color:#7d887c;margin-bottom:16px}.primary .stat-label{color:#c5d4b8}.stat-value{font-size:28px;letter-spacing:-.8px;font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums}.stat-value small{font-size:12px;font-weight:400;margin-left:5px;letter-spacing:0}.stat-foot{font-size:10px;color:#8b9484;margin-top:12px}.primary .stat-foot{color:#c4d1b6}.chart-panel{padding:24px 25px 17px}.panel-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}.panel-head h2{font-size:15px;margin:0 0 7px;font-weight:600}.panel-head p{font-size:11px;color:var(--muted)}.badge{font-size:10px;background:#f2f5eb;padding:7px 10px;border-radius:6px;white-space:nowrap;color:#7a885d}.legend{display:flex;gap:20px;font-size:10px;color:var(--muted);margin:23px 0 0 4px}.legend span{display:flex;align-items:center;gap:7px}.legend i{width:14px;height:3px;background:var(--green);display:inline-block;border-radius:2px}.legend i.savings{background:#b8c796}.chart{position:relative;margin-top:5px}#chart{width:100%;height:auto;display:block;overflow:visible}.tooltip{position:absolute;pointer-events:none;background:#253c32;color:white;border-radius:8px;padding:10px 12px;font-size:11px;line-height:1.9;box-shadow:0 5px 20px #203b3226;z-index:2;min-width:150px}.tooltip[hidden]{display:none}.chart-footer{border-top:1px solid var(--line);padding-top:15px;margin-top:8px;display:flex;gap:8px;font-size:11px;line-height:1.8;color:#849071}.chart-footer strong{color:var(--green);font-weight:550}.table-panel{margin-top:22px;overflow:hidden}.table-head{padding:23px 24px 18px;display:flex;justify-content:space-between;gap:12px}.table-head h2{font-size:15px;margin:0 0 7px}.table-head p{font-size:11px;color:var(--muted)}.button{display:inline-flex;align-items:center;gap:6px;background:white;border:1px solid #dfe5d8;border-radius:7px;padding:8px 11px;font-size:11px;color:#5e7158;white-space:nowrap;align-self:center}.button:hover{background:#f4f7ed}.table-scroll{overflow:auto;max-height:438px}table{width:100%;border-collapse:collapse;font-size:11px;white-space:nowrap}th{position:sticky;top:0;background:#f7f9f3;color:#8b9382;font-size:10px;text-align:right;font-weight:500;padding:13px 15px;border-bottom:1px solid var(--line);z-index:1}th:first-child,td:first-child{text-align:left;padding-left:24px}td{text-align:right;padding:10px 15px;border-bottom:1px solid #f0f2eb;font-variant-numeric:tabular-nums}td:last-child,th:last-child{padding-right:24px}tr:last-child td{border-bottom:0}tbody tr:hover{background:#fafcf6}.table-input{font:inherit;color:#56654c;text-align:right;width:90px;border:1px solid transparent;border-radius:4px;background:transparent;padding:6px 3px;outline:none}.table-input:hover{border-color:#dce4d1}.table-input:focus{background:#f2f6e9;border-color:#8ba770}.table-input.overridden{background:#f1f5e6;color:#3e6b3d}.asset-cell{font-weight:650;color:var(--green)}.negative{color:#b2674c!important}.table-note{padding:12px 24px;border-top:1px solid var(--line);font-size:10px;color:#989d92}.error{padding:12px;background:#fff1e9;color:#a35d3a;border-radius:8px;line-height:1.8;margin-bottom:15px;font-size:12px}.error[hidden]{display:none}footer{display:flex;justify-content:space-between;gap:15px;font-size:10px;color:#979e91;line-height:1.8;margin:28px 0 0;padding-top:20px;border-top:1px solid var(--line)}.footer-brand{letter-spacing:1px;white-space:nowrap}.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:12px 20px;border-radius:10px;font-size:12px;z-index:5}.toast[hidden]{display:none}@media(min-width:1500px){main{padding-top:48px}.layout{grid-template-columns:330px minmax(0,1fr);gap:30px}.inputs{padding:28px}.stat{padding:25px}.stat-value{font-size:32px}}@media(max-width:1100px){header{padding:0 28px}main{padding:30px 28px}.layout{grid-template-columns:270px minmax(0,1fr);gap:20px}.inputs{padding:20px}.cards{gap:10px}.stat{padding:18px 14px}.stat-value{font-size:23px}.stat-label{font-size:10px}.intro-art{margin-right:0;width:160px}.chart-panel{padding:20px}}@media(max-width:800px){header{height:72px;padding:0 22px}main{padding:28px 20px 20px}.header-note{font-size:10px}.layout{grid-template-columns:1fr}.inputs{position:static}.inputs>.fields{grid-template-columns:1fr 1fr}.inputs>.fields>.row{grid-column:1/-1}.inputs>.fields>div:last-child{grid-column:1/-1}.inputs details .fields{grid-template-columns:1fr 1fr}.inputs .save-note{margin-top:18px}.intro-art{width:125px;height:80px}.intro{margin-bottom:24px}h1{font-size:26px}.subtitle{font-size:12px}.cards{gap:12px}.stat{padding:20px}.stat-value{font-size:27px}.result-top{margin-top:6px}footer{flex-direction:column;gap:7px}}@media(max-width:480px){header{padding:0 18px}.brand-name{font-size:20px}.header-note{font-size:9px;gap:5px}.intro-art{display:none}main{padding:26px 16px}.cards{grid-template-columns:1fr 1fr;gap:10px}.stat.primary{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:5px 10px}.primary .stat-label{margin:0}.primary .stat-value{grid-column:2;grid-row:1/3;text-align:right;font-size:32px}.primary .stat-foot{margin:0}.stat{padding:19px 17px}.stat-value{font-size:26px}.stat-label{margin-bottom:12px}.chart-panel{padding:20px 15px 15px}.panel-head h2{font-size:14px}.badge{font-size:9px;padding:6px}.legend{gap:16px}.table-head{padding:20px 17px}.table-head p{font-size:10px}.button{font-size:10px;padding:8px}.table-note{padding:12px 17px}.pill{font-size:9px}.stat-foot{font-size:9px}.inputs details .fields{gap:14px}.tooltip{font-size:10px;min-width:135px}}
+    .calculation-guide{margin-top:28px;padding:28px}
+    .calculation-guide h2{font-size:19px;margin:0 0 8px}
+    .calculation-guide .guide-intro{color:var(--muted);font-size:12px}
+    .guide-formulas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:22px}
+    .guide-formula{background:#f7f9f3;border:1px solid var(--line);border-radius:12px;padding:20px;min-width:0}
+    .calculation-guide h3{font-size:14px;margin:0 0 10px}
+    .guide-formula p,.guide-notes p{font-size:12px;color:#5e7158;line-height:1.9}
+    .guide-formula .formula{color:var(--green);font-weight:600;margin:10px 0;overflow-wrap:anywhere}
+    .guide-formula .worked-example{border-top:1px solid var(--line);padding-top:12px;margin-top:12px}
+    .guide-example{margin-top:26px}
+    .guide-example>p{font-size:12px;color:#5e7158;margin-bottom:14px}
+    .example-table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:10px}
+    .calculation-guide table{font-size:12px}
+    .calculation-guide th{position:static;font-size:11px}
+    .calculation-guide th,.calculation-guide td{padding:13px 16px}
+    .calculation-guide caption{text-align:left;padding:13px 16px;background:#f7f9f3;color:#5e7158;font-size:11px;border-bottom:1px solid var(--line)}
+    .calculation-guide .example-summary{background:#eef3e5;border-radius:10px;padding:15px 18px;color:var(--green);margin:14px 0 0}
+    .guide-notes{margin-top:24px;border-top:1px solid var(--line);padding-top:20px}
+    .guide-notes p+p{margin-top:10px}
+    @media(max-width:600px){.calculation-guide{padding:20px 17px}.guide-formulas{grid-template-columns:1fr;gap:12px}.guide-formula{padding:17px}.calculation-guide h2{font-size:17px}}
   </style>
 </head>
 <body>
@@ -57,6 +77,59 @@
         </div>
       </section>
     </div>
+    <section class="panel calculation-guide" aria-labelledby="calculation-guide-title">
+      <h2 id="calculation-guide-title">進階設定怎麼算？</h2>
+      <p class="guide-intro">用預設情境，逐步看懂加薪、投資與通膨如何影響資產。以下為固定範例，不會隨上方輸入變動；金額皆為新臺幣。</p>
+      <div class="guide-formulas">
+        <article class="guide-formula">
+          <h3>01　正職年增幅</h3>
+          <p>代表正職年收入每年的成長比例。首年使用輸入的年收入，第二年起才套用增幅。</p>
+          <p class="formula">第 n 年正職收入 ＝ 起始正職年收入 ×（1 ＋ 正職年增幅）<sup>n − 1</sup></p>
+          <p class="worked-example">例如正職年收入 800,000 元、年增幅 3%：<br>第 1 年：800,000 元<br>第 2 年：800,000 × 1.03 ＝ <strong>824,000 元</strong><br>第 3 年：800,000 × 1.03² ＝ <strong>848,720 元</strong></p>
+        </article>
+        <article class="guide-formula">
+          <h3>02　副業年增幅</h3>
+          <p>副業收入獨立計算，使用自己的年增幅，不跟著正職的增幅變動。</p>
+          <p class="formula">第 n 年副業收入 ＝ 起始副業年收入 ×（1 ＋ 副業年增幅）<sup>n − 1</sup></p>
+          <p class="worked-example">例如副業年收入 120,000 元、年增幅 2%：<br>第 1 年：120,000 元<br>第 2 年：120,000 × 1.02 ＝ <strong>122,400 元</strong><br>第 3 年：120,000 × 1.02² ＝ <strong>124,848 元</strong></p>
+        </article>
+        <article class="guide-formula">
+          <h3>03　年化投資報酬率</h3>
+          <p>每年以年初的正資產計算投資損益；當年收入扣除支出的結餘，於年底加入，從下一年起參與投資。</p>
+          <p class="formula">當年投資損益 ＝ max（年初資產，0）× 年化投資報酬率<br>年底總資產 ＝ 年初資產 ＋ 當年結餘 ＋ 當年投資損益</p>
+          <p class="worked-example">例如年初資產 300,000 元、報酬率 4%、當年結餘 440,000 元：<br>投資損益：300,000 × 4% ＝ <strong>12,000 元</strong><br>年底總資產：300,000 ＋ 440,000 ＋ 12,000 ＝ <strong>752,000 元</strong></p>
+        </article>
+        <article class="guide-formula">
+          <h3>04　支出年增率（通膨）</h3>
+          <p>用來估算生活支出逐年增加的幅度。首年支出不變，之後按設定比例成長。</p>
+          <p class="formula">第 n 年生活支出 ＝ 起始每年生活支出 ×（1 ＋ 支出年增率）<sup>n − 1</sup></p>
+          <p class="worked-example">例如每年生活支出 480,000 元、支出年增率 2%：<br>第 1 年：480,000 元<br>第 2 年：480,000 × 1.02 ＝ <strong>489,600 元</strong><br>第 3 年：480,000 × 1.02² ＝ <strong>499,392 元</strong></p>
+        </article>
+      </div>
+      <div class="guide-example">
+        <h3>把四個設定放在一起：前三年的資產怎麼累積？</h3>
+        <p>假設目前 28 歲、起始資產 300,000 元；正職年收入 800,000 元、每年成長 3%；副業年收入 120,000 元、每年成長 2%；生活支出 480,000 元、每年成長 2%；投資報酬率 4%，且未手動修改逐年金額。</p>
+        <div class="example-table-wrap" tabindex="0" role="region" aria-label="前三年計算範例，可左右捲動">
+          <table>
+            <caption>當年結餘 ＝ 正職收入 ＋ 副業收入 − 生活支出；每年年底總資產成為下一年的年初資產。單位：元。</caption>
+            <thead><tr><th scope="col">期間</th><th scope="col">年初資產</th><th scope="col">正職收入</th><th scope="col">副業收入</th><th scope="col">生活支出</th><th scope="col">當年結餘</th><th scope="col">投資損益</th><th scope="col">年底總資產</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">第 1 年 · 28 → 29 歲</th><td>300,000</td><td>800,000</td><td>120,000</td><td>480,000</td><td>440,000</td><td>12,000</td><td class="asset-cell">752,000</td></tr>
+              <tr><th scope="row">第 2 年 · 29 → 30 歲</th><td>752,000</td><td>824,000</td><td>122,400</td><td>489,600</td><td>456,800</td><td>30,080</td><td class="asset-cell">1,238,880</td></tr>
+              <tr><th scope="row">第 3 年 · 30 → 31 歲</th><td>1,238,880</td><td>848,720</td><td>124,848</td><td>499,392</td><td>474,176</td><td>49,555</td><td class="asset-cell">1,762,611</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="example-summary">三年後，總資產 1,762,611 元 ＝ 起始資產 300,000 元 ＋ 累積儲蓄 1,370,976 元 ＋ 累積投資損益 91,635 元。上方「生涯累積儲蓄」只累加每年結餘，不含起始資產與投資損益。</p>
+      </div>
+      <div class="guide-notes">
+        <h3>套用設定時的幾個細節</h3>
+        <p><strong>年數與四捨五入：</strong>公式中的 n 從 1 開始，增幅須換成小數，例如 3% ＝ 0.03。自動推算的收入、支出，皆以起始金額套用次方後四捨五入到整數元，不使用前一年已取整的金額連乘；每年投資損益也先四捨五入再計入總資產。</p>
+        <p><strong>逐年手動修改：</strong>自訂值只取代該年該欄的收入或支出；下一年仍依起始金額與原年增率推算。例如把第 2 年正職收入改為 900,000 元，第 3 年正職收入仍為 848,720 元。不過，第 2 年增加的結餘會留在資產裡，影響往後的投資損益；清空欄位可恢復自動估算。</p>
+        <p><strong>虧損與資金缺口：</strong>年初資產為正且報酬率為負時，會計入投資損失；例如 300,000 元 × −5% ＝ −15,000 元。年初資產小於或等於 0 時，當年投資損益為 0；工具未計算負資產的借款利息。</p>
+        <p><strong>通膨的作用範圍：</strong>這裡的通膨設定只讓生活支出逐年變動，未將未來總資產折算為今天的購買力。所有結果為名目金額，投資報酬尚未扣除稅費。</p>
+      </div>
+    </section>
     <footer><span class="footer-brand">積日 JIRI　 /　小小累積，慢慢自由。</span><span>本工具為情境試算，採名目金額，未扣除投資稅費。報酬率為假設值，實際結果可能不同。</span></footer>
   </main>
   <div id="toast" class="toast" role="status" hidden></div>
